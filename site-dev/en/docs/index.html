@@ -10,10 +10,10 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=2816f69bdd">
+<link rel="stylesheet" href="/assets/site.css?v=9ebe730c84">
 <script src="/assets/site.js?v=d693ea1b19" defer></script>
 </head>
-<body class="page-docs">
+<body class="page-docs bands">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="/en/" aria-label="mnemEcho">
@@ -24,11 +24,15 @@
   <a class="lang" href="/nl/docs/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a>
 </header>
 <main id="main">
+
+<section class="page-head">
 <h1>API docs</h1>
 <p class="lead">Version 1. Send a short Dutch text and a recording of someone saying it;
   get back practice feedback on that recording: a match, a feedback band, and a word by word,
   sound by sound breakdown.</p>
+</section>
 
+<section class="band band-doc band-docs">
 <div class="docs">
 <nav class="toc" aria-label="On this page">
   <ul>
@@ -49,7 +53,7 @@
     <li><a href="#machine">For machines</a></li>
   </ul>
 </nav>
-<article>
+<article class="doc">
 
 <h2 id="start">Start</h2>
 <div class="table-wrap"><table>
@@ -340,6 +344,7 @@ console.log(result.match, result.band, result.worst_word);</code></pre>
 </ul>
 </article>
 </div>
+</section>
 
 </main>
 <footer class="foot">

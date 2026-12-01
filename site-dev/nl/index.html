@@ -10,10 +10,10 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=2816f69bdd">
+<link rel="stylesheet" href="/assets/site.css?v=9ebe730c84">
 <script src="/assets/site.js?v=d693ea1b19" defer></script>
 </head>
-<body class="page-api">
+<body class="page-api bands">
 <a class="skip" href="#main">Naar de inhoud</a>
 <header class="top">
   <a class="brand" href="/nl/" aria-label="mnemEcho">
@@ -24,7 +24,7 @@
   <a class="lang" href="/en/" hreflang="en" lang="en" data-lang="en">English</a>
 </header>
 <main id="main">
-<section class="hero">
+<section class="hero learn-hero">
   <p class="tagline" lang="en">Echo it until it's yours.</p>
   <h1>Feedback op Nederlandse uitspraak, klank voor klank.</h1>
   <p class="lead">Uitspraakfeedback voor je app. Spraak-naar-tekst vertelt je
@@ -38,6 +38,7 @@
   </div>
 </section>
 
+<section class="band band-cards">
 <h2>Wat je terugkrijgt</h2>
 <div class="grid two">
   <div class="card">
@@ -62,14 +63,18 @@
       elke modelwijziging.</p>
   </div>
 </div>
+</section>
 
+<section class="band band-code">
 <h2>Eén aanroep</h2>
 <pre><code>curl -X POST https://api.mnemecho.com/api/v1/attempt/text \
   -H "Authorization: Bearer $MNEMECHO_KEY" \
   -F "text=In februari is het Valentijnsdag." \
   -F "audio=@attempt.wav"</code></pre>
 <p class="small muted">Het volledige antwoord staat in de <a href="/en/docs/#response" hreflang="en">Engelse referentie</a>.</p>
+</section>
 
+<section class="band band-cards">
 <h2>Voor wie</h2>
 <div class="grid">
   <div class="card"><h3>Taalleerapps</h3><p>Spreekoefening met feedback op elke klank.</p></div>
@@ -79,7 +84,10 @@
   <div class="card"><h3>Games</h3><p>Spreek om te spelen: een resultaat dat snel genoeg is voor de volgende zet.</p></div>
   <div class="card"><h3>Spraakdata-teams</h3><p>Past deze opname bij haar zin? Een match per fragment, een vlag als het niet klopt.</p></div>
 </div>
+</section>
 
+<section class="band band-doc">
+<article class="doc">
 <h2>Oefenfeedback, geen beslissing</h2>
 <p>Een match beschrijft één opname van één zin: hoe dicht de klanken liggen bij
   moedertaalsprekers die dezelfde zin zeggen. Het is feedback om te oefenen, in taalleerapps,
@@ -103,6 +111,8 @@
   log in met je e-mail of Google, zonder creditcard, in ongeveer een minuut. De gratis
   laag verwerkt 5 opnames per uur en 10 per dag. Alle abonnementen staan op de
   <a href="/nl/pricing/">prijspagina</a>.</p>
+</article>
+</section>
 
 </main>
 <footer class="foot">
