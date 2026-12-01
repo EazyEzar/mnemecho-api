@@ -1,10 +1,14 @@
 title: Pricing
 description: mnemEcho prices: the learner app at EUR 7.99 a month or EUR 59.99 a year after a 7 day free trial.
 ---
-<h1>Pricing</h1>
 
+<section class="page-head">
+<h1>Pricing</h1>
+</section>
+
+<section class="band band-price" aria-labelledby="app">
 <h2 id="app">The learner app</h2>
-<div class="price-panel">
+<div class="pricing">
   <div class="trial">
     <p class="trial-lead">Start with 7 days free, no card.</p>
     <p>After that, 10 cards a day stay free for good, from levels A1 and A2, Target practice
@@ -21,25 +25,28 @@ description: mnemEcho prices: the learner app at EUR 7.99 a month or EUR 59.99 a
     <p>Billed every month.</p>
     <a class="button secondary" data-buy="month" href="{{account_url}}/plan/checkout?price=month">Choose monthly</a>
   </div>
-  <div class="plan">
+  <div class="plan plan-best">
     <h3>Yearly</h3>
     <p class="price">€59.99 <span class="per">a year</span></p>
     <p>Billed once a year, €5 a month.</p>
-    <a class="button secondary" data-buy="year" href="{{account_url}}/plan/checkout?price=year">Choose yearly</a>
+    <a class="button primary" data-buy="year" href="{{account_url}}/plan/checkout?price=year">Choose yearly</a>
   </div>
-</div>
-</div>
+  </div>
 <p class="checkout-note" id="checkout-note" role="status" hidden></p>
 <div id="checkout" hidden data-env="{{paddle_env}}" data-token="{{paddle_token}}"
   data-month="{{price_month}}" data-year="{{price_year}}" data-account="{{account_url}}"></div>
-<p class="small muted">Prices include VAT. Paddle, our merchant of record, takes the
+<p class="vat-note">Prices include VAT. Paddle, our merchant of record, takes the
   payment and sends the invoice.</p>
+</div>
+</section>
 
-<h2>Good to know</h2>
-<ul>
+<section class="band band-know" aria-labelledby="know">
+<h2 id="know">Good to know</h2>
+<ul class="know">
   <li>Prices are in euros and payments are handled by Paddle, our reseller and merchant
     of record, which also handles VAT and invoices.</li>
   <li>Researchers and non-profits: write to us.</li>
   <li>Refunds are described on the <a href="/en/refunds/">refunds page</a>.</li>
 </ul>
-<p>Questions: <a href="mailto:{{contact}}">{{contact}}</a>.</p>
+<p class="know-ask">Questions: <a href="mailto:{{contact}}">{{contact}}</a>.</p>
+</section>
