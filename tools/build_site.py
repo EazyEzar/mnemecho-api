@@ -74,7 +74,7 @@ def fill(text: str, site: dict) -> str:
     return re.sub(r"\{\{(\w+)\}\}", one, text)
 
 
-BAND_PAGES = {"", "pricing"}
+BAND_PAGES = {"", "pricing", "terms", "privacy", "refunds", "credits"}
 
 
 def render(lang: str, name: str, meta: dict, body: str, site: dict, dev: bool = False) -> str:
@@ -97,7 +97,7 @@ def render(lang: str, name: str, meta: dict, body: str, site: dict, dev: bool = 
     checkout = (f'<script src="{PADDLE_JS}" defer></script>\n'
                 '<script src="/assets/checkout.js" defer></script>\n'
                 if name == "pricing" and not dev else "")
-    # The learner home and Pricing share the full width band layout (site.css, .bands).
+    # The learner site's home, Pricing and legal pages share the band layout (site.css, .bands).
     bands = " bands" if not dev and name in BAND_PAGES else ""
     return f"""<!doctype html>
 <html lang="{lang}">
