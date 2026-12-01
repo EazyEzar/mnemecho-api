@@ -341,3 +341,44 @@ body.bands {
 .bands .know a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--brand) 55%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
 .bands .know a:hover { color: var(--brand); text-decoration-color: var(--brand); }
 .know-ask { text-align: center; margin: clamp(2.5rem, 2rem + 1.5vw, 3.5rem) 0 0; color: var(--muted); }
+
+/* Legal pages and Credits: a centred title, then one readable column on a full width band */
+.page-head .updated { margin: 18px 0 0; color: var(--muted); font-size: 0.9375rem; }
+.page-head + .band-doc { margin-top: clamp(2.5rem, 1.5rem + 2vw, 3.5rem); padding-top: clamp(3.5rem, 2rem + 4vw, 6rem); }
+.band-doc { background: var(--surface); }
+.bands .draft { max-width: 44rem; margin: 24px auto 0; }
+.doc { max-width: 44rem; margin: 0 auto; font-size: 1.0625rem; }
+.doc > :first-child { margin-top: 0; }
+.bands .doc p, .doc li { line-height: 1.75; }
+.doc p { margin: 0 0 1.1em; }
+.band .doc h2 {
+  text-align: left; font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem); line-height: 1.2; letter-spacing: -0.02em;
+  margin: clamp(2.25rem, 1.75rem + 1.5vw, 3rem) 0 16px; padding-top: clamp(1.75rem, 1.4rem + 1vw, 2.5rem);
+  border-top: 1px solid var(--hair); text-wrap: balance;
+}
+.band .doc > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.doc h3 { font-size: 1.1875rem; letter-spacing: -0.01em; line-height: 1.3; margin: 2.25em 0 0.6em; }
+.doc h2 + h3 { margin-top: 1.25em; }
+.doc ul, .doc ol { padding-left: 1.25em; margin: 0 0 1.25em; }
+.doc li { margin: 0.4em 0; padding-left: 0.25em; }
+.doc li::marker { color: color-mix(in srgb, var(--brand) 70%, transparent); }
+.doc strong { color: var(--brand-ink); font-weight: 650; }
+.bands .doc a {
+  color: var(--ink); text-decoration-color: color-mix(in srgb, var(--brand) 55%, transparent);
+  text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; transition: color 160ms ease-out, text-decoration-color 160ms ease-out;
+}
+.bands .doc a:hover { color: var(--brand); text-decoration-color: var(--brand); }
+.doc [id] { scroll-margin-top: 24px; }
+
+/* Tables: no grid lines, a soft frame, quiet header row */
+.doc .table-wrap { margin: 1.5em 0 2em; border-radius: 16px; box-shadow: 0 0 0 1px var(--hair); background: var(--surface); }
+.doc table { font-size: 0.9688rem; }
+.doc th, .doc td { padding: 14px 18px; border-bottom: 1px solid var(--hair); line-height: 1.6; }
+.doc tr:last-child td { border-bottom: 0; }
+.doc th {
+  font-size: 0.8125rem; font-weight: 700; color: var(--muted); letter-spacing: 0.02em;
+  background: color-mix(in srgb, var(--bg) 70%, var(--surface));
+}
+.doc th:first-child { border-top-left-radius: 16px; }
+.doc th:last-child { border-top-right-radius: 16px; }
+@media (prefers-reduced-motion: reduce) { .bands .doc a { transition: none; } }
