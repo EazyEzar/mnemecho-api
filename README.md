@@ -80,5 +80,5 @@ Code and examples in this repository: MIT, see [`LICENSE`](LICENSE). The fonts i
 `site-src/assets/fonts` are under the SIL Open Font License 1.1 (files beside
 them). The mnemEcho name and logo are not licensed for reuse.
 
-mnemEcho is a product of Invership B.V., Mechelenstraat 66, 4826 KN Breda,
+mnemEcho is a product of Invership B.V., Stationslaan 194, 4815 GW Breda,
 KvK 97741876.
