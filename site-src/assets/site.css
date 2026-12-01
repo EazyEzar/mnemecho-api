@@ -132,20 +132,12 @@ th { font-weight: 700; }
 
 .chooser { text-align: center; padding-top: 18vh; }
 
-.price-panel {
-  display: grid; gap: 0; margin: 16px 0; background: var(--surface); border: 1px solid var(--line);
-  border-radius: 18px; overflow: hidden; box-shadow: 0 1px 2px rgb(12 22 36 / 0.04), 0 10px 30px -16px rgb(12 22 36 / 0.16);
-}
-@media (min-width: 900px) { .price-panel { grid-template-columns: 1fr 1.2fr; } }
 .trial { padding: 28px; display: grid; gap: 12px; align-content: start; justify-items: start; background: var(--code-bg); }
 .trial p { margin: 0; }
 .trial-lead { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; font-size: 1.45rem; line-height: 1.2; color: var(--brand-ink); text-wrap: balance; }
 .trial .button { margin-top: 8px; }
 .plans { display: grid; }
-@media (min-width: 560px) { .plans { grid-template-columns: 1fr 1fr; } }
 .plan { padding: 28px; border-top: 1px solid var(--line); }
-@media (min-width: 560px) { .plan + .plan { border-left: 1px solid var(--line); } }
-@media (min-width: 900px) { .plan { border-top: 0; } .plans { border-left: 1px solid var(--line); } }
 .plan h3 { margin: 0; font-size: 1rem; color: var(--muted); }
 .plan .price { margin: 6px 0 10px; font-size: 2.25rem; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .plan p:last-of-type { margin: 0; }
@@ -246,7 +238,6 @@ body.bands {
 
 /* How it works: three cards, one column on a phone */
 .route { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; counter-reset: stop; }
-@media (min-width: 760px) { .route { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
 .route li {
   counter-increment: stop; background: var(--surface); border-radius: 20px;
   padding: clamp(28px, 1.5rem + 1.2vw, 40px); box-shadow: 0 0 0 1px var(--hair), var(--lift);
@@ -269,7 +260,6 @@ body.bands {
 .bands .trial p:not(.trial-lead) { color: var(--muted); max-width: 32rem; text-wrap: pretty; }
 .bands .trial .button { margin-top: 14px; }
 .bands .plans { display: grid; gap: 20px; border: 0; align-items: stretch; }
-@media (min-width: 640px) { .bands .plans { grid-template-columns: 1fr 1fr; gap: 24px; } }
 .bands .plan {
   border: 0; border-radius: 22px; padding: clamp(28px, 1.5rem + 1.6vw, 44px);
   background: var(--bg); box-shadow: 0 0 0 1px var(--hair);
@@ -329,7 +319,6 @@ body.bands {
 
 /* Good to know: the same quiet cards as How it works */
 .know { list-style: none; padding: 0; margin: 0 auto; display: grid; gap: 20px; max-width: var(--wide); }
-@media (min-width: 760px) { .know { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 24px; } }
 .know li {
   background: var(--surface); border-radius: 20px; padding: clamp(24px, 1.25rem + 1vw, 36px);
   box-shadow: 0 0 0 1px var(--hair), var(--lift); color: var(--muted); line-height: 1.7;
@@ -390,12 +379,11 @@ body.bands {
 .page-api .learn-hero h1 { font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.25rem); max-width: 21ch; }
 .learn-hero .lead + .lead { margin-top: 16px; }
 .bands .grid { gap: 20px; margin: 0 auto; max-width: var(--wide); }
-@media (min-width: 640px) { .bands .grid { gap: 24px; } }
 .bands .card {
   border: 0; border-radius: 20px; background: var(--surface);
   padding: clamp(24px, 1.25rem + 1vw, 36px); box-shadow: 0 0 0 1px var(--hair), var(--lift);
 }
-.bands .card h3 { font-size: 1.25rem; letter-spacing: -0.012em; line-height: 1.25; margin: 0 0 10px; }
+.bands .card h3 { font-size: 1.25rem; letter-spacing: -0.012em; line-height: 1.25; margin: 0 0 10px; text-wrap: balance; }
 .bands .card .badge + h3 { margin-top: 16px; }
 .bands .card p, .bands .card li { color: var(--muted); }
 .bands .card p { margin: 0 0 0.75em; }
@@ -469,3 +457,39 @@ body.bands {
 }
 .page-root .chooser a:hover { color: var(--brand); text-decoration-color: var(--brand); }
 @media (prefers-reduced-motion: reduce) { .bands .toc a { transition: none; } }
+
+/* Responsive pass (2026-12-01): every card grid stacks under 768px with one gap, buttons go
+   full width under 640px, the hero type steps down for phones, tap targets reach 44px. */
+.bands { --stack-gap: 20px; }
+@media (min-width: 768px) { .bands { --stack-gap: 24px; } }
+.route, .bands .plans, .know, .bands .grid { grid-template-columns: 1fr; gap: var(--stack-gap); }
+@media (min-width: 768px) {
+  .route { grid-template-columns: repeat(3, 1fr); }
+  .bands .plans { grid-template-columns: 1fr 1fr; }
+  .know { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .bands .grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .bands .grid.two, .bands .grid.four { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1000px) { .bands .grid.four { grid-template-columns: repeat(4, 1fr); } }
+
+.bands .button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.learn-hero h1, .page-head h1, .band h2 { overflow-wrap: break-word; hyphens: manual; }
+
+@media (max-width: 639px) {
+  .learn-hero { padding-top: clamp(3rem, 2rem + 4vw, 4rem); }
+  .learn-hero h1 { font-size: clamp(2.125rem, 0.9rem + 7vw, 2.75rem); letter-spacing: -0.03em; max-width: none; }
+  .page-api .learn-hero h1 { font-size: clamp(1.875rem, 0.85rem + 6vw, 2.5rem); max-width: none; }
+  .learn-hero .lead { font-size: 1.0625rem; }
+  .learn-hero .cta { flex-direction: column; align-items: stretch; width: 100%; max-width: 28rem; gap: 12px; margin-top: 36px; }
+  .bands .button { width: 100%; }
+  .bands .trial { justify-items: stretch; }
+  .bands .trial .button { margin-top: 10px; }
+  .bands .nav a { padding: 12px 0; }
+  .bands .brand { min-height: 44px; align-items: center; }
+  .bands .lang { padding: 10px 16px; }
+  .bands .foot p:last-child a { display: inline-block; padding: 10px 4px; }
+  .bands .foot p:last-child { line-height: 1.4; text-wrap: balance; }
+}
