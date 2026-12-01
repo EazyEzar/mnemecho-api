@@ -13,6 +13,7 @@ between pages. Stdlib only; Cloudflare Pages serves site/ as built (no build ste
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -229,6 +230,15 @@ LEARNER_DESCRIPTION = "mnemEcho: say real Dutch sentences from memory, with feed
 DEV_DESCRIPTION = "The mnemEcho Pronunciation API for Dutch: practice feedback on a recording of a sentence."
 
 
+def stamp_assets(page: str) -> str:
+    """Add ?v=<content hash> to /assets/*.css and *.js links. Cloudflare keeps those
+    files for a day, so without the stamp a deploy shows new pages with old styles."""
+    def one(m: re.Match) -> str:
+        digest = hashlib.sha256((SRC / "assets" / m.group(1)).read_bytes()).hexdigest()[:10]
+        return f'"/assets/{m.group(1)}?v={digest}"'
+    return re.sub(r'"/assets/([\w.-]+\.(?:css|js))"', one, page)
+
+
 def build_one(site: dict, src: Path, out: Path, pages: list[str], dev: bool) -> list[Path]:
     """One static site: its pages in both languages, root chooser, 404, sitemap."""
     if out.exists():
@@ -254,6 +264,8 @@ def build_one(site: dict, src: Path, out: Path, pages: list[str], dev: bool) -> 
         + "".join(f"  <url><loc>{u}</loc><lastmod>{site['updated']}</lastmod></url>\n" for u in urls)
         + "</urlset>\n")
     written += [out / "index.html", out / "404.html"]
+    for page in written:
+        page.write_text(stamp_assets(page.read_text(encoding="utf-8")), encoding="utf-8")
     return written
 
 
