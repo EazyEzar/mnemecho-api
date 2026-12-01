@@ -10,10 +10,10 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=2816f69bdd">
+<link rel="stylesheet" href="/assets/site.css?v=9ebe730c84">
 <script src="/assets/site.js?v=d693ea1b19" defer></script>
 </head>
-<body class="page-api">
+<body class="page-api bands">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="/en/" aria-label="mnemEcho">
@@ -24,7 +24,7 @@
   <a class="lang" href="/nl/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a>
 </header>
 <main id="main">
-<section class="hero">
+<section class="hero learn-hero">
   <p class="tagline">Echo it until it's yours.</p>
   <h1>Dutch pronunciation feedback, sound by sound.</h1>
   <p class="lead">Pronunciation feedback for your app. Speech-to-text tells you the words.
@@ -38,6 +38,7 @@
   </div>
 </section>
 
+<section class="band band-cards">
 <h2>What you get back</h2>
 <div class="grid two">
   <div class="card">
@@ -61,7 +62,9 @@
       sounds, only for which sounds it makes. We check this on every model change.</p>
   </div>
 </div>
+</section>
 
+<section class="band band-code">
 <h2>One call</h2>
 <pre><code>curl -X POST https://api.mnemecho.com/api/v1/attempt/text \
   -H "Authorization: Bearer $MNEMECHO_KEY" \
@@ -78,7 +81,9 @@
   ]
 }</code></pre>
 <p class="small muted">Trimmed. The <a href="/en/docs/#response">full response</a> has every word and sound.</p>
+</section>
 
+<section class="band band-cards">
 <h2>Built for</h2>
 <div class="grid">
   <div class="card"><h3>Language learning apps</h3><p>Speaking practice with feedback on every sound.</p></div>
@@ -88,7 +93,10 @@
   <div class="card"><h3>Games</h3><p>Speak-to-play: a result fast enough to drive the next move.</p></div>
   <div class="card"><h3>Speech data teams</h3><p>Does this recording match its sentence? A match per clip, a flag when it does not.</p></div>
 </div>
+</section>
 
+<section class="band band-doc">
+<article class="doc">
 <h2>Practice feedback, not a decision</h2>
 <p>A match describes one recording of one sentence: how close its sounds are to native
   speakers saying the same sentence. It is feedback for practice, in language learning apps,
@@ -110,6 +118,8 @@
 <p>Make a free key at <a href="https://account.mnemecho.com/keys">account.mnemecho.com</a>:
   sign in with your email or Google, no card, about a minute. The free tier checks 5
   recordings an hour and 10 a day. Every plan is on the <a href="/en/pricing/">pricing page</a>.</p>
+</article>
+</section>
 
 </main>
 <footer class="foot">

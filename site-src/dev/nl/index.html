@@ -1,7 +1,7 @@
 title: Uitspraak-API
 description: De mnemEcho Uitspraak-API geeft oefenfeedback op één opname: een match van 0 tot 100, een feedbackband, en elk woord en elke klank gemarkeerd. Standaard privé.
 ---
-<section class="hero">
+<section class="hero learn-hero">
   <p class="tagline" lang="en">Echo it until it's yours.</p>
   <h1>Feedback op Nederlandse uitspraak, klank voor klank.</h1>
   <p class="lead">Uitspraakfeedback voor je app. Spraak-naar-tekst vertelt je
@@ -15,6 +15,7 @@ description: De mnemEcho Uitspraak-API geeft oefenfeedback op één opname: een 
   </div>
 </section>
 
+<section class="band band-cards">
 <h2>Wat je terugkrijgt</h2>
 <div class="grid two">
   <div class="card">
@@ -39,14 +40,18 @@ description: De mnemEcho Uitspraak-API geeft oefenfeedback op één opname: een 
       elke modelwijziging.</p>
   </div>
 </div>
+</section>
 
+<section class="band band-code">
 <h2>Eén aanroep</h2>
 <pre><code>curl -X POST {{api_base}}/attempt/text \
   -H "Authorization: Bearer $MNEMECHO_KEY" \
   -F "text=In februari is het Valentijnsdag." \
   -F "audio=@attempt.wav"</code></pre>
 <p class="small muted">Het volledige antwoord staat in de <a href="/en/docs/#response" hreflang="en">Engelse referentie</a>.</p>
+</section>
 
+<section class="band band-cards">
 <h2>Voor wie</h2>
 <div class="grid">
   <div class="card"><h3>Taalleerapps</h3><p>Spreekoefening met feedback op elke klank.</p></div>
@@ -56,7 +61,10 @@ description: De mnemEcho Uitspraak-API geeft oefenfeedback op één opname: een 
   <div class="card"><h3>Games</h3><p>Spreek om te spelen: een resultaat dat snel genoeg is voor de volgende zet.</p></div>
   <div class="card"><h3>Spraakdata-teams</h3><p>Past deze opname bij haar zin? Een match per fragment, een vlag als het niet klopt.</p></div>
 </div>
+</section>
 
+<section class="band band-doc">
+<article class="doc">
 <h2>Oefenfeedback, geen beslissing</h2>
 <p>Een match beschrijft één opname van één zin: hoe dicht de klanken liggen bij
   moedertaalsprekers die dezelfde zin zeggen. Het is feedback om te oefenen, in taalleerapps,
@@ -80,3 +88,5 @@ description: De mnemEcho Uitspraak-API geeft oefenfeedback op één opname: een 
   log in met je e-mail of Google, zonder creditcard, in ongeveer een minuut. De gratis
   laag verwerkt 5 opnames per uur en 10 per dag. Alle abonnementen staan op de
   <a href="/nl/pricing/">prijspagina</a>.</p>
+</article>
+</section>

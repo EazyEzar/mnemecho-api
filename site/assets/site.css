@@ -379,8 +379,93 @@ body.bands {
   font-size: 0.8125rem; font-weight: 700; color: var(--muted); letter-spacing: 0.02em;
   background: color-mix(in srgb, var(--bg) 70%, var(--surface));
 }
-.doc th:first-child { border-top-left-radius: 16px; }
-.doc th:last-child { border-top-right-radius: 16px; }
+.doc tr:first-child > :first-child { border-top-left-radius: 16px; }
+.doc tr:first-child > :last-child { border-top-right-radius: 16px; }
+.doc tr:last-child > :first-child { border-bottom-left-radius: 16px; }
 @media (prefers-reduced-motion: reduce) { .bands .doc a { transition: none; } }
 /* Pricing: section headings sit one step below the page title */
 .page-pricing .band h2 { font-size: clamp(1.625rem, 1.35rem + 1vw, 2.125rem); margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem); }
+
+/* API site (api.mnemecho.com): the same bands, cards and reading column */
+.page-api .learn-hero h1 { font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.25rem); max-width: 21ch; }
+.learn-hero .lead + .lead { margin-top: 16px; }
+.bands .grid { gap: 20px; margin: 0 auto; max-width: var(--wide); }
+@media (min-width: 640px) { .bands .grid { gap: 24px; } }
+.bands .card {
+  border: 0; border-radius: 20px; background: var(--surface);
+  padding: clamp(24px, 1.25rem + 1vw, 36px); box-shadow: 0 0 0 1px var(--hair), var(--lift);
+}
+.bands .card h3 { font-size: 1.25rem; letter-spacing: -0.012em; line-height: 1.25; margin: 0 0 10px; }
+.bands .card .badge + h3 { margin-top: 16px; }
+.bands .card p, .bands .card li { color: var(--muted); }
+.bands .card p { margin: 0 0 0.75em; }
+.bands .card p:last-child { margin-bottom: 0; }
+.bands .card ul { padding-left: 1.15em; margin: 12px 0; }
+.bands .card li { margin: 0.35em 0; line-height: 1.6; }
+.bands .card li::marker { color: color-mix(in srgb, var(--brand) 70%, transparent); }
+.bands .card a, .bands .band-code a {
+  color: var(--ink); text-decoration-color: color-mix(in srgb, var(--brand) 55%, transparent);
+  text-decoration-thickness: 1.5px; text-underline-offset: 0.22em;
+}
+.bands .card a:hover, .bands .band-code a:hover { color: var(--brand); text-decoration-color: var(--brand); }
+.bands .card .price { font-size: 2rem; letter-spacing: -0.03em; margin: 8px 0 4px; color: var(--brand-ink); }
+.bands .card.soon .price { color: var(--muted); }
+.bands .card.soon { background: transparent; box-shadow: none; border: 1px dashed color-mix(in srgb, var(--line) 90%, transparent); }
+.bands .badge {
+  border: 0; padding: 4px 11px; font-size: 0.75rem; letter-spacing: 0.01em;
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+.bands .card.soon .badge { color: var(--muted); background: color-mix(in srgb, var(--muted) 12%, transparent); }
+
+/* One call: the request and the answer as two quiet code panels */
+.band-code { background: var(--surface); }
+.band-code pre, .bands .doc pre {
+  max-width: 52rem; margin: 0 auto 16px; border: 0; border-radius: 16px; padding: 20px 24px;
+  background: var(--code-bg); box-shadow: 0 0 0 1px var(--hair); font-size: 0.875rem; line-height: 1.65;
+}
+.bands .doc pre { max-width: none; margin: 1.25em 0 1.5em; }
+.band-code .small { text-align: center; margin: 20px auto 0; }
+.bands .doc code:not(pre code), .bands .card code { background: color-mix(in srgb, var(--code-bg) 80%, transparent); box-shadow: 0 0 0 1px var(--hair); padding: 1px 6px; border-radius: 6px; }
+
+/* API plans: the intro under the heading, then the four cards */
+.band-api > p { max-width: 40rem; margin: 0 auto clamp(2rem, 1.5rem + 2vw, 3rem); text-align: center; color: var(--muted); text-wrap: pretty; }
+.band-api .card { background: var(--bg); box-shadow: 0 0 0 1px var(--hair); }
+.band-api .card.soon { background: transparent; box-shadow: none; }
+
+/* Status: the live check as one card at the top of the column */
+.page-status .doc .card { margin: 0 0 2em; }
+.page-status .card .status-line { font-size: 1.375rem; margin: 0 0 8px; color: var(--ink); }
+.page-status .dot { width: 12px; height: 12px; box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 0%, transparent); }
+.page-status .dot.up { box-shadow: 0 0 0 5px color-mix(in srgb, var(--ok) 18%, transparent); }
+.page-status .dot.down { box-shadow: 0 0 0 5px color-mix(in srgb, var(--fail) 18%, transparent); }
+
+/* Docs: the contents on the left, the reference in a wide column */
+.page-head .lead { max-width: 40rem; margin: 20px auto 0; text-wrap: pretty; }
+.band-docs .docs { max-width: var(--wide); margin: 0 auto; gap: clamp(32px, 4vw, 64px); }
+.band-docs .doc { max-width: none; margin: 0; min-width: 0; }
+.band-docs .doc > h2:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+.bands .toc { font-size: 0.9375rem; }
+.bands .toc a { color: var(--muted); text-decoration: none; transition: color 160ms ease-out; }
+.bands .toc a:hover { color: var(--brand); }
+@media (min-width: 900px) {
+  .bands .toc ul { top: 24px; padding-left: 16px; border-left: 1px solid var(--hair); }
+  .bands .toc li { margin: 8px 0; }
+}
+@media (max-width: 899px) {
+  .bands .toc ul { gap: 8px 18px; padding-bottom: 24px; border-bottom: 1px solid var(--hair); }
+}
+
+/* Language chooser and Not found: centred on the same quiet page */
+.page-root {
+  background: radial-gradient(64rem 34rem at 50% -4rem, color-mix(in srgb, var(--brand) 11%, transparent), transparent 70%) no-repeat, var(--bg);
+  min-height: 100vh;
+}
+.page-root .chooser { max-width: 40rem; padding: 22vh 20px 64px; display: grid; justify-items: center; gap: 20px; }
+.page-root .chooser h1 { font-size: clamp(2.25rem, 1.75rem + 2vw, 3.25rem); letter-spacing: -0.03em; margin: 0; }
+.page-root .chooser p { margin: 0; font-size: 1.125rem; color: var(--muted); line-height: 1.7; }
+.page-root .chooser a {
+  color: var(--ink); font-weight: 600; text-decoration-color: color-mix(in srgb, var(--brand) 55%, transparent);
+  text-decoration-thickness: 1.5px; text-underline-offset: 0.22em;
+}
+.page-root .chooser a:hover { color: var(--brand); text-decoration-color: var(--brand); }
+@media (prefers-reduced-motion: reduce) { .bands .toc a { transition: none; } }

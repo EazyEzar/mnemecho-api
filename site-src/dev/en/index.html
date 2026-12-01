@@ -1,7 +1,7 @@
 title: Pronunciation API
 description: The mnemEcho Pronunciation API gives practice feedback on one recording of Dutch speech: a match from 0 to 100, a feedback band, and every word and sound marked. Private by default.
 ---
-<section class="hero">
+<section class="hero learn-hero">
   <p class="tagline">Echo it until it's yours.</p>
   <h1>Dutch pronunciation feedback, sound by sound.</h1>
   <p class="lead">Pronunciation feedback for your app. Speech-to-text tells you the words.
@@ -15,6 +15,7 @@ description: The mnemEcho Pronunciation API gives practice feedback on one recor
   </div>
 </section>
 
+<section class="band band-cards">
 <h2>What you get back</h2>
 <div class="grid two">
   <div class="card">
@@ -38,7 +39,9 @@ description: The mnemEcho Pronunciation API gives practice feedback on one recor
       sounds, only for which sounds it makes. We check this on every model change.</p>
   </div>
 </div>
+</section>
 
+<section class="band band-code">
 <h2>One call</h2>
 <pre><code>curl -X POST {{api_base}}/attempt/text \
   -H "Authorization: Bearer $MNEMECHO_KEY" \
@@ -55,7 +58,9 @@ description: The mnemEcho Pronunciation API gives practice feedback on one recor
   ]
 }</code></pre>
 <p class="small muted">Trimmed. The <a href="/en/docs/#response">full response</a> has every word and sound.</p>
+</section>
 
+<section class="band band-cards">
 <h2>Built for</h2>
 <div class="grid">
   <div class="card"><h3>Language learning apps</h3><p>Speaking practice with feedback on every sound.</p></div>
@@ -65,7 +70,10 @@ description: The mnemEcho Pronunciation API gives practice feedback on one recor
   <div class="card"><h3>Games</h3><p>Speak-to-play: a result fast enough to drive the next move.</p></div>
   <div class="card"><h3>Speech data teams</h3><p>Does this recording match its sentence? A match per clip, a flag when it does not.</p></div>
 </div>
+</section>
 
+<section class="band band-doc">
+<article class="doc">
 <h2>Practice feedback, not a decision</h2>
 <p>A match describes one recording of one sentence: how close its sounds are to native
   speakers saying the same sentence. It is feedback for practice, in language learning apps,
@@ -87,3 +95,5 @@ description: The mnemEcho Pronunciation API gives practice feedback on one recor
 <p>Make a free key at <a href="https://account.mnemecho.com/keys">account.mnemecho.com</a>:
   sign in with your email or Google, no card, about a minute. The free tier checks 5
   recordings an hour and 10 a day. Every plan is on the <a href="/en/pricing/">pricing page</a>.</p>
+</article>
+</section>
