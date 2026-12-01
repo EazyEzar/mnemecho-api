@@ -172,26 +172,30 @@ html { accent-color: var(--brand); caret-color: var(--brand); scrollbar-color: v
 .checkout-note { margin: 12px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--code-bg); border: 1px solid var(--line); }
 .checkout-note[data-kind="error"] { border-color: color-mix(in srgb, #c0392b 50%, var(--line)); }
 
-/* Learner home (phase 78c, layout pass 2026-12-01): full width bands, more air, a clear type
-   scale. Only the brand variables above and the two brand fonts; every rule is scoped to
-   .page-home so Pricing and the legal pages keep their own look. */
+/* Learner home (phase 78c, layout passes 2026-12-01): full width bands, step cards, two
+   plan cards, a centred footer. Only the brand variables above and the two brand fonts;
+   every rule is scoped to .page-home so Pricing and the legal pages keep their own look. */
 html:has(body.page-home) { scroll-behavior: smooth; }
-.page-home { --gutter: max(1.25rem, calc((100% - var(--wide)) / 2)); --band: clamp(5rem, 3rem + 7vw, 9rem); }
+.page-home {
+  --gutter: max(1.25rem, calc((100% - var(--wide)) / 2)); --band: clamp(5rem, 3rem + 7vw, 9rem);
+  --hair: color-mix(in srgb, var(--line) 75%, transparent);
+  --lift: 0 1px 2px color-mix(in srgb, var(--brand-ink) 5%, transparent),
+          0 24px 48px -28px color-mix(in srgb, var(--brand-ink) 22%, transparent);
+}
+body.page-home {
+  background: radial-gradient(64rem 34rem at 50% -4rem, color-mix(in srgb, var(--brand) 11%, transparent), transparent 70%) no-repeat, var(--bg);
+}
 .page-home main { max-width: none; padding: 0; }
 .page-home main p { line-height: 1.7; }
 
-.page-home .top { padding: 20px 20px; }
-.page-home .lang { border-color: color-mix(in srgb, var(--line) 70%, transparent); background: var(--surface); padding: 6px 14px; }
+.page-home .top { padding: 20px; }
+.page-home .lang { border-color: var(--hair); background: var(--surface); padding: 6px 14px; }
 .page-home .lang:hover { border-color: color-mix(in srgb, var(--brand) 40%, transparent); }
 
-/* Hero */
+/* Hero: centred, generous air above and below */
 .learn-hero {
   text-align: center; display: grid; justify-items: center;
-  padding: clamp(4rem, 2rem + 6vw, 8rem) var(--gutter) var(--band);
-}
-/* The glow sits on the page, not the hero, so the header and hero share one surface. */
-body.page-home {
-  background: radial-gradient(64rem 34rem at 50% -4rem, color-mix(in srgb, var(--brand) 11%, transparent), transparent 70%) no-repeat, var(--bg);
+  padding: clamp(5rem, 2.5rem + 7vw, 9.5rem) var(--gutter) clamp(1rem, 0.5rem + 2vw, 2.5rem);
 }
 .page-home .tagline { font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3rem); }
 .learn-hero h1 {
@@ -205,19 +209,23 @@ body.page-home {
 .learn-hero .cta { margin: 44px 0 0; justify-content: center; gap: 14px; }
 .learn-hero .small { margin: 18px 0 0; }
 
-/* Buttons on the home page: no hard outline, a soft lift */
-.page-home .button { padding: 14px 28px; border-radius: 12px; font-size: 1.0625rem; letter-spacing: 0.005em; border: 1px solid transparent; }
+/* Buttons: a solid primary that leads, an outline secondary that follows */
+.page-home .button {
+  padding: 14px 28px; border-radius: 12px; font-size: 1.0625rem; letter-spacing: 0.005em;
+  border: 1.5px solid transparent; text-align: center;
+}
+.learn-hero .button { padding: 16px 34px; font-size: 1.125rem; }
 .page-home .button.primary {
   background: var(--brand); color: var(--bg); border-color: var(--brand);
   box-shadow: 0 1px 2px color-mix(in srgb, var(--brand-ink) 12%, transparent),
-              0 10px 24px -12px color-mix(in srgb, var(--brand) 70%, transparent);
+              0 12px 28px -12px color-mix(in srgb, var(--brand) 75%, transparent);
 }
-.page-home .button.primary:hover { transform: translateY(-1px); }
+.page-home .button.primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .page-home .button.secondary {
-  background: var(--surface); color: var(--ink);
-  border-color: color-mix(in srgb, var(--ink) 14%, transparent);
+  background: transparent; color: var(--brand);
+  border-color: color-mix(in srgb, var(--brand) 45%, transparent);
 }
-.page-home .button.secondary:hover { background: var(--surface); color: var(--brand); border-color: color-mix(in srgb, var(--brand) 45%, transparent); }
+.page-home .button.secondary:hover { background: color-mix(in srgb, var(--brand) 8%, transparent); border-color: var(--brand); }
 .page-home .button:active { transform: translateY(0); }
 
 /* Links in running text: ink with a brand underline, not default blue */
@@ -229,66 +237,79 @@ body.page-home {
 
 /* Bands */
 .band { padding: var(--band) var(--gutter); }
-.band-how, .band-not { background: var(--surface); }
+.band-price { background: var(--surface); }
 .band h2 {
   font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 1.08; letter-spacing: -0.028em;
   text-align: center; text-wrap: balance; margin: 0 auto clamp(3rem, 2rem + 3vw, 4.5rem);
   scroll-margin-top: 24px;
 }
 
-/* How it works: three stops on one quiet line */
-.route { list-style: none; padding: 0; margin: 0; display: grid; gap: 48px; counter-reset: stop; }
-.route li { position: relative; counter-increment: stop; padding: 0 0 0 68px; }
+/* How it works: three cards, one column on a phone */
+.route { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; counter-reset: stop; }
+@media (min-width: 760px) { .route { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+.route li {
+  counter-increment: stop; background: var(--surface); border-radius: 20px;
+  padding: clamp(28px, 1.5rem + 1.2vw, 40px); box-shadow: 0 0 0 1px var(--hair), var(--lift);
+}
 .route li::before {
-  content: counter(stop); position: absolute; left: 0; top: -4px; width: 44px; height: 44px; border-radius: 50%;
-  display: grid; place-items: center; z-index: 1;
-  background: color-mix(in srgb, var(--brand) 12%, var(--surface)); color: var(--brand);
-  font: 700 1.0625rem/1 "Bricolage Grotesque", system-ui, sans-serif;
+  content: counter(stop); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+  margin-bottom: 28px; background: color-mix(in srgb, var(--brand) 12%, var(--surface)); color: var(--brand);
+  font: 700 1.125rem/1 "Bricolage Grotesque", system-ui, sans-serif;
 }
-.route li::after {
-  content: ""; position: absolute; left: 21px; top: 52px; bottom: -40px; width: 1px;
-  background: color-mix(in srgb, var(--line) 80%, transparent);
-}
-.route li:last-child::after { display: none; }
 .route h3 { margin: 0 0 10px; font-size: 1.3125rem; letter-spacing: -0.012em; line-height: 1.25; }
-.route p { margin: 0; color: var(--muted); font-size: 1.0625rem; max-width: 36ch; }
-@media (min-width: 760px) {
-  .route { grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 4vw, 64px); }
-  .route li { padding: 76px 0 0; }
-  .route li::before { top: 0; }
-  .route li::after { left: 60px; right: calc(-1 * clamp(32px, 4vw, 64px) + 16px); top: 22px; bottom: auto; width: auto; height: 1px; }
-}
+.route p { margin: 0; color: var(--muted); font-size: 1.0625rem; }
 
-/* The price */
-.page-home .price-panel {
-  max-width: var(--wide); margin: 0 auto; border: 0; border-radius: 24px; background: var(--surface);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--line) 75%, transparent),
-              0 1px 2px color-mix(in srgb, var(--brand-ink) 5%, transparent),
-              0 30px 60px -30px color-mix(in srgb, var(--brand-ink) 22%, transparent);
+/* The price: the free start, two plan cards, the payment note under them */
+.pricing { max-width: 52rem; margin: 0 auto; display: grid; gap: clamp(2.5rem, 1.5rem + 2.5vw, 4rem); }
+.page-home .trial {
+  background: none; padding: 0; display: grid; justify-items: center; text-align: center; gap: 14px;
 }
-.page-home .trial { padding: clamp(28px, 2rem + 2vw, 48px); gap: 16px; }
+.page-home .trial p { margin: 0; }
 .page-home .trial-lead { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem); letter-spacing: -0.02em; line-height: 1.15; }
-.page-home .trial .button { margin-top: 12px; }
-.page-home .plan { padding: clamp(28px, 2rem + 2vw, 48px); border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
-@media (min-width: 900px) { .page-home .price-panel { grid-template-columns: 1fr 1.25fr; } }
-@media (min-width: 560px) { .page-home .plan + .plan { border-left: 1px solid color-mix(in srgb, var(--line) 70%, transparent); } }
-@media (min-width: 900px) {
-  .page-home .plan { border-top: 0; }
-  .page-home .plans { border-left: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.page-home .trial p:not(.trial-lead) { color: var(--muted); max-width: 32rem; text-wrap: pretty; }
+.page-home .trial .button { margin-top: 14px; }
+.page-home .plans { display: grid; gap: 20px; border: 0; align-items: stretch; }
+@media (min-width: 640px) { .page-home .plans { grid-template-columns: 1fr 1fr; gap: 24px; } }
+.page-home .plan {
+  border: 0; border-radius: 22px; padding: clamp(28px, 1.5rem + 1.6vw, 44px);
+  background: var(--bg); box-shadow: 0 0 0 1px var(--hair);
 }
-.page-home .plan h3 { font-size: 1rem; letter-spacing: 0.01em; }
-.page-home .plan .price { white-space: nowrap; font-size: clamp(2.25rem, 1.9rem + 1vw, 2.75rem); letter-spacing: -0.035em; line-height: 1; margin: 18px 0 18px; }
-.page-home .plan .per { font-size: 1rem; letter-spacing: 0; margin-left: 2px; }
-.page-home .plan p:last-of-type { color: var(--muted); }
+.page-home .plan + .plan { border: 0; }
+.page-home .plan-best {
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--brand), 0 28px 56px -28px color-mix(in srgb, var(--brand) 55%, transparent);
+}
+.page-home .plan h3 { margin: 0; font-size: 1.0625rem; color: var(--muted); letter-spacing: 0.01em; }
+.page-home .plan-best h3 { color: var(--brand); }
+.page-home .plan .price {
+  white-space: nowrap; font-size: clamp(2.5rem, 2rem + 1.4vw, 3.25rem); letter-spacing: -0.035em;
+  line-height: 1; margin: 20px 0 16px; font-variant-numeric: tabular-nums;
+}
+.page-home .plan .per { font-size: 1rem; letter-spacing: 0; margin-left: 4px; }
+.page-home .plan p:last-of-type { margin: 0; color: var(--muted); }
+.vat-note {
+  margin: 0 auto; max-width: 40rem; text-align: center; font-size: 0.875rem; color: var(--muted); text-wrap: pretty;
+}
+.page-home main .vat-note { line-height: 1.6; }
 
 /* What it is not: a quiet closing statement */
 .band-not { text-align: center; }
 .band-not h2 { margin-bottom: 24px; }
 .band-not p { max-width: 38rem; margin: 0 auto; font-size: clamp(1.125rem, 1rem + 0.35vw, 1.25rem); color: var(--muted); text-wrap: pretty; }
 
-.page-home .foot { padding-top: 48px; padding-bottom: 56px; border-top: 0; }
+/* Footer: links on one centred row, the company line small under them */
+.page-home .foot {
+  max-width: none; border-top: 1px solid var(--hair); padding: 40px var(--gutter) 48px;
+  display: flex; flex-direction: column-reverse; align-items: center; gap: 12px; text-align: center;
+}
+.page-home .foot p { margin: 0; }
+.page-home .foot p:last-child { font-size: 0.9375rem; }
+.page-home .foot p:first-child { font-size: 0.8125rem; opacity: 0.85; }
+.page-home .foot a { color: var(--muted); text-decoration: none; padding: 4px 2px; transition: color 160ms ease-out; }
+.page-home .foot a:hover { color: var(--brand); }
 
 @media (prefers-reduced-motion: reduce) {
   html:has(body.page-home) { scroll-behavior: auto; }
   .page-home .button.primary:hover { transform: none; }
+  .page-home main p a, .page-home .foot a { transition: none; }
 }
