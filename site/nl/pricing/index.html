@@ -15,7 +15,7 @@
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js" defer></script>
 <script src="/assets/checkout.js" defer></script>
 </head>
-<body class="page-pricing">
+<body class="page-pricing bands">
 <a class="skip" href="#main">Naar de inhoud</a>
 <header class="top">
   <a class="brand" href="/nl/" aria-label="mnemEcho">
@@ -26,10 +26,14 @@
   <a class="lang" href="/en/pricing/" hreflang="en" lang="en" data-lang="en">English</a>
 </header>
 <main id="main">
-<h1>Prijzen</h1>
 
+<section class="page-head">
+<h1>Prijzen</h1>
+</section>
+
+<section class="band band-price" aria-labelledby="app">
 <h2 id="app">De leerapp</h2>
-<div class="price-panel">
+<div class="pricing">
   <div class="trial">
     <p class="trial-lead">Begin met 7 dagen gratis, zonder creditcard.</p>
     <p>Daarna blijven 10 kaarten per dag gratis, voor altijd, van de niveaus A1 en A2, met
@@ -46,27 +50,30 @@
     <p>Elke maand gefactureerd.</p>
     <a class="button secondary" data-buy="month" href="https://account.mnemecho.com/plan/checkout?price=month">Kies per maand</a>
   </div>
-  <div class="plan">
+  <div class="plan plan-best">
     <h3>Per jaar</h3>
     <p class="price">€59,99 <span class="per">per jaar</span></p>
     <p>Eens per jaar gefactureerd, €5 per maand.</p>
-    <a class="button secondary" data-buy="year" href="https://account.mnemecho.com/plan/checkout?price=year">Kies per jaar</a>
+    <a class="button primary" data-buy="year" href="https://account.mnemecho.com/plan/checkout?price=year">Kies per jaar</a>
   </div>
-</div>
-</div>
+  </div>
 <p class="checkout-note" id="checkout-note" role="status" hidden></p>
 <div id="checkout" hidden data-env="live" data-token="live_b505e2b1ecc9169ff37df2a7279"
   data-month="pri_01m7011atrcedmh0tf2hwf45kv" data-year="pri_01m7011b0646rmdevqzffz8qn2" data-account="https://account.mnemecho.com"></div>
-<p class="small muted">Prijzen zijn inclusief btw. Paddle, onze <span lang="en">merchant of
+<p class="vat-note">Prijzen zijn inclusief btw. Paddle, onze <span lang="en">merchant of
   record</span>, regelt de betaling en stuurt de factuur.</p>
+</div>
+</section>
 
-<h2>Goed om te weten</h2>
-<ul>
+<section class="band band-know" aria-labelledby="know">
+<h2 id="know">Goed om te weten</h2>
+<ul class="know">
   <li>Prijzen zijn in euro's en betalingen lopen via Paddle, onze wederverkoper en
     <span lang="en">merchant of record</span>, die ook btw en facturen regelt.</li>
   <li>Terugbetalingen staan op de pagina <a href="/nl/refunds/">terugbetaling</a>.</li>
 </ul>
-<p>Vragen: <a href="mailto:hello@mnemecho.com">hello@mnemecho.com</a>.</p>
+<p class="know-ask">Vragen: <a href="mailto:hello@mnemecho.com">hello@mnemecho.com</a>.</p>
+</section>
 
 </main>
 <footer class="foot">

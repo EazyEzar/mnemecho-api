@@ -73,6 +73,9 @@ def fill(text: str, site: dict) -> str:
     return re.sub(r"\{\{(\w+)\}\}", one, text)
 
 
+BAND_PAGES = {"", "pricing"}
+
+
 def render(lang: str, name: str, meta: dict, body: str, site: dict, dev: bool = False) -> str:
     c = CHROME[lang]
     other = "nl" if lang == "en" else "en"
@@ -93,6 +96,8 @@ def render(lang: str, name: str, meta: dict, body: str, site: dict, dev: bool = 
     checkout = (f'<script src="{PADDLE_JS}" defer></script>\n'
                 '<script src="/assets/checkout.js" defer></script>\n'
                 if name == "pricing" and not dev else "")
+    # The learner home and Pricing share the full width band layout (site.css, .bands).
+    bands = " bands" if not dev and name in BAND_PAGES else ""
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -108,7 +113,7 @@ def render(lang: str, name: str, meta: dict, body: str, site: dict, dev: bool = 
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>
 {checkout}</head>
-<body class="page-{name or ('api' if dev else 'home')}">
+<body class="page-{name or ('api' if dev else 'home')}{bands}">
 <a class="skip" href="#main">{c["skip"]}</a>
 <header class="top">
   <a class="brand" href="{url_of(lang, "")}" aria-label="mnemEcho">
