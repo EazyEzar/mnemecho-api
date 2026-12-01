@@ -315,8 +315,8 @@ body.bands {
 }
 
 /* Pricing: a centred page title */
-.page-head { text-align: center; padding: clamp(4.5rem, 2.5rem + 6vw, 8rem) var(--gutter) 0; }
-.page-head h1 { font-size: clamp(2.75rem, 1.6rem + 4.6vw, 4.75rem); line-height: 1.02; letter-spacing: -0.035em; margin: 0; }
+.page-head { text-align: center; padding: clamp(3.5rem, 2rem + 4.5vw, 6rem) var(--gutter) 0; }
+.page-head h1 { font-size: clamp(2.25rem, 1.75rem + 2vw, 3.25rem); line-height: 1.05; letter-spacing: -0.03em; margin: 0; }
 .page-head + .band-price { margin-top: clamp(2.5rem, 1.5rem + 2vw, 3.5rem); padding-top: clamp(4rem, 2.5rem + 4vw, 6.5rem); }
 
 /* Plan cards that carry a buy button: the button sits on the card's foot */
@@ -382,3 +382,5 @@ body.bands {
 .doc th:first-child { border-top-left-radius: 16px; }
 .doc th:last-child { border-top-right-radius: 16px; }
 @media (prefers-reduced-motion: reduce) { .bands .doc a { transition: none; } }
+/* Pricing: section headings sit one step below the page title */
+.page-pricing .band h2 { font-size: clamp(1.625rem, 1.35rem + 1vw, 2.125rem); margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem); }
