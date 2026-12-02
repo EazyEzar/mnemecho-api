@@ -155,7 +155,7 @@ console.log(result.match, result.band, result.worst_word);</code></pre>
   "ipa_heard":  "ɪ n f ɛ b r y aː r i ɪ s h ə t v aː l ə t ɛɪ n z d ɑ x",
   "worst_word": "februari",
   "flags": ["unobservable_phones=1", "no_reference"],
-  "model": "nl-2026-10",
+  "model": "nl-2026-12",
   "tier": "api_free"
 }</code></pre>
 
@@ -164,7 +164,7 @@ console.log(result.match, result.band, result.worst_word);</code></pre>
   <tr><td><code>text</code></td><td>The words that were checked, punctuation removed.</td></tr>
   <tr><td><code>match</code></td><td>0 to 100, one decimal. Set against native Dutch speakers, so 90 and up is native-like, not merely good.</td></tr>
   <tr><td><code>band</code></td><td><code>native_like</code>, <code>clear</code>, <code>try_again</code> or <code>far</code>. See <a href="#bands">feedback bands</a>.</td></tr>
-  <tr><td><code>model</code></td><td>The model, for example <code>nl-2026-10</code>. It changes when the model improves.</td></tr>
+  <tr><td><code>model</code></td><td>The model, for example <code>nl-2026-12</code>. It changes when the model improves.</td></tr>
   <tr><td><code>tier</code></td><td>The plan this score was charged to: <code>demo</code>, <code>api_free</code>, <code>api_trial</code>, <code>api_pro</code>, <code>credits</code>, or <code>custom</code>.</td></tr>
   <tr><td><code>graded_by</code></td><td>Which parts made the match. Always <code>["pronunciation"]</code> on this endpoint.</td></tr>
   <tr><td><code>reference</code></td><td>Always <code>false</code>: no native recording was compared.</td></tr>
@@ -211,8 +211,8 @@ console.log(result.match, result.band, result.worst_word);</code></pre>
 <div class="table-wrap"><table>
   <tr><th>Band</th><th>Match</th><th>Meaning</th><th>Suggested next step</th></tr>
   <tr><td><code>native_like</code></td><td>95 to 100</td><td>Sounds like native speakers.</td><td>Celebrate; move on.</td></tr>
-  <tr><td><code>clear</code></td><td>75 to 94.9</td><td>Clear, small slips.</td><td>Move on; show the one sound to work on, if any.</td></tr>
-  <tr><td><code>try_again</code></td><td>55 to 74.9</td><td>Recognisable, a word or some sounds to work on.</td><td>Offer another try; show <code>worst_word</code>.</td></tr>
+  <tr><td><code>clear</code></td><td>78 to 94.9</td><td>Clear, small slips.</td><td>Move on; show the one sound to work on, if any.</td></tr>
+  <tr><td><code>try_again</code></td><td>55 to 77.9</td><td>Recognisable, a word or some sounds to work on.</td><td>Offer another try; show <code>worst_word</code>.</td></tr>
   <tr><td><code>far</code></td><td>under 55</td><td>Far from the sentence, or a different sentence.</td><td>Play your model audio, then offer another try.</td></tr>
 </table></div>
 
@@ -240,7 +240,7 @@ console.log(result.match, result.band, result.worst_word);</code></pre>
 <h2 id="usage">GET /usage</h2>
 <p>What your account has left, plan by plan and window by window. Needs a key, costs nothing.</p>
 <pre><code>curl {{api_base}}/usage -H "Authorization: Bearer $MNEMECHO_KEY"</code></pre>
-<pre><code>{"key": "mne_u8Hf", "model": "nl-2026-10",
+<pre><code>{"key": "mne_u8Hf", "model": "nl-2026-12",
  "plans": [{"tier": "api_free", "per_minute": 5, "scopes": ["score:text"], "ends_at": null,
             "windows": {
               "hour": {"limit": 5, "used": 3, "left": 2, "resets_at": "2026-10-24T10:42:05+00:00"},
@@ -251,7 +251,7 @@ console.log(result.match, result.band, result.worst_word);</code></pre>
 <h2 id="health">GET /health</h2>
 <p>Checks your key and shows what a request may hold. Needs a key.</p>
 <pre><code>curl {{api_base}}/health -H "Authorization: Bearer $MNEMECHO_KEY"</code></pre>
-<pre><code>{"ok": true, "client": "you@example.com: my app", "model": "nl-2026-10",
+<pre><code>{"ok": true, "client": "you@example.com: my app", "model": "nl-2026-12",
  "limits": {"tiers": ["api_free"]},
  "request": {"max_words": 12, "max_audio_s": 15.0,
              "formats": "wav, flac, ogg or mp3"}}</code></pre>
