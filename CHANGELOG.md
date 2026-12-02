@@ -3,6 +3,13 @@
 Changes to the mnemEcho Pronunciation API, newest first. Within v1, fields and
 flags may be added; existing ones keep working.
 
+## 2026-12-02
+
+- Stricter scoring: `clear` now starts at 78 (was 75) and `try_again` runs from 55
+  to 77.9 (was 74.9). `native_like` (95 and up) and `far` (under 55) are unchanged.
+  The same recording can score slightly lower than before. `model` is now
+  `nl-2026-12`.
+
 ## 2026-11-09
 
 - `POST /score/text` (and its first name `POST /score`) is now `POST /attempt/text`,
