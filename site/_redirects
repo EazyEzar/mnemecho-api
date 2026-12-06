@@ -86,3 +86,9 @@
 /en/bs/* /en/?s=bs&c=:splat 302
 /nl/bs /nl/?s=bs 302
 /nl/bs/* /nl/?s=bs&c=:splat 302
+/wa /en/?s=wa 302
+/wa/* /en/?s=wa&c=:splat 302
+/en/wa /en/?s=wa 302
+/en/wa/* /en/?s=wa&c=:splat 302
+/nl/wa /nl/?s=wa 302
+/nl/wa/* /nl/?s=wa&c=:splat 302
