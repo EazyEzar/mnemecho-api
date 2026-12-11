@@ -297,6 +297,9 @@ body.bands {
 .bands .foot p:first-child { font-size: 0.8125rem; opacity: 0.85; }
 .bands .foot a { color: var(--muted); text-decoration: none; padding: 4px 2px; transition: color 160ms ease-out; }
 .bands .foot a:hover { color: var(--brand); }
+.foot .social { display: inline-flex; gap: 6px; vertical-align: middle; }
+.foot .social a { display: inline-flex; align-items: center; }
+.foot .social svg { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   html:has(body.bands) { scroll-behavior: auto; }
@@ -456,6 +459,7 @@ body.bands {
   text-decoration-thickness: 1.5px; text-underline-offset: 0.22em;
 }
 .page-root .chooser a:hover { color: var(--brand); text-decoration-color: var(--brand); }
+.page-root .chooser .social a { text-decoration: none; padding: 6px; }
 @media (prefers-reduced-motion: reduce) { .bands .toc a { transition: none; } }
 
 /* Responsive pass (2026-12-01): every card grid stacks under 768px with one gap, buttons go

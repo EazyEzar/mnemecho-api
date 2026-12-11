@@ -51,6 +51,29 @@ CHROME = {
 }
 LEGAL_PAGES = {"terms", "privacy", "refunds"}
 
+# Plain links to mnemEcho's own channels on every page of both sites (2026-12-11). Inline SVG
+# in currentColor: nothing is loaded from LinkedIn or Telegram, so privacy is unchanged.
+SOCIAL = [
+    ("https://www.linkedin.com/company/mnemecho", "LinkedIn",
+     "M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"
+     "M7 5.4a1.6 1.6 0 1 0 0 3.2a1.6 1.6 0 1 0 0-3.2zM5.6 10h2.8v8H5.6z"
+     "M10.5 10h2.7v1.2c.5-.8 1.5-1.4 2.8-1.4c2.2 0 3.2 1.3 3.2 3.8V18h-2.8v-4"
+     "c0-1.2-.4-1.9-1.4-1.9s-1.7.7-1.7 1.9v4h-2.8z"),
+    ("https://t.me/mnemecho", "Telegram",
+     "M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z"
+     "M6.3 11.6l10.2-3.9c.5-.2.9.1.8.8l-1.7 8.1c-.1.6-.5.7-1 .5l-2.6-1.9-1.3 1.2"
+     "c-.1.1-.3.3-.6.3l.2-2.7 4.9-4.4c.2-.2 0-.3-.3-.1l-6 3.8-2.6-.8c-.6-.2-.6-.6.1-.9z"),
+]
+
+
+def social_links(lang: str) -> str:
+    on = "on" if lang == "en" else "op"
+    return '<span class="social">' + "".join(
+        f'<a href="{url}" target="_blank" rel="noopener" aria-label="{label}" title="{label}">'
+        f'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">'
+        f'<path fill="currentColor" fill-rule="evenodd" d="{d}"/></svg></a>'
+        for url, net, d in SOCIAL for label in [f"mnemEcho {on} {net}"]) + "</span>"
+
 
 def url_of(lang: str, name: str) -> str:
     return f"/{lang}/{name + '/' if name else ''}"
@@ -99,6 +122,7 @@ def render(lang: str, name: str, meta: dict, body: str, site: dict, dev: bool = 
                 if name == "pricing" and not dev else "")
     # Pages in the band layout (site.css, .bands): every page of both sites today.
     bands = " bands" if name in BAND_PAGES else ""
+    social = " · " + social_links(lang)
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -129,7 +153,7 @@ def render(lang: str, name: str, meta: dict, body: str, site: dict, dev: bool = 
 </main>
 <footer class="foot">
   <p>{c["company"]} {html.escape(site["company"])} · KvK {site["kvk"]} · {c["vat"]} {site["vat"]} · {html.escape(site["address"])}</p>
-  <p><a href="mailto:{site["contact"]}">{site["contact"]}</a> · {legal}</p>
+  <p><a href="mailto:{site["contact"]}">{site["contact"]}</a>{social} · {legal}</p>
 </footer>
 </body>
 </html>
@@ -165,6 +189,7 @@ ROOT_INDEX = """<!doctype html>
   <img class="logo-light" src="/assets/mnemecho-lockup.svg" alt="mnemEcho" width="220" height="45">
   <img class="logo-dark" src="/assets/mnemecho-lockup-dark.svg" alt="mnemEcho" width="220" height="45">
   <p><a href="/en/" hreflang="en">English</a> · <a href="/nl/" hreflang="nl" lang="nl">Nederlands</a></p>
+  <p>{social}</p>
 </main>
 </body>
 </html>
@@ -256,8 +281,9 @@ def build_one(site: dict, src: Path, out: Path, pages: list[str], dev: bool) -> 
             urls.append(site["base_url"] + url_of(lang, name))
     description = DEV_DESCRIPTION if dev else LEARNER_DESCRIPTION
     (out / "index.html").write_text(
-        ROOT_INDEX.format(base=site["base_url"], description=description), encoding="utf-8")
-    (out / "404.html").write_text(NOT_FOUND, encoding="utf-8")
+        ROOT_INDEX.format(base=site["base_url"], description=description, social=social_links("en")), encoding="utf-8")
+    (out / "404.html").write_text(
+        NOT_FOUND.replace("</main>", f"<p>{social_links('en')}</p>\n</main>"), encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['base_url']}/sitemap.xml\n")
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
