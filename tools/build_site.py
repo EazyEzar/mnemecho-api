@@ -51,7 +51,7 @@ CHROME = {
 }
 LEGAL_PAGES = {"terms", "privacy", "refunds"}
 
-# Plain links to mnemEcho's own channels, learner site only (2026-12-11). Inline SVG
+# Plain links to mnemEcho's own channels on every page of both sites (2026-12-11). Inline SVG
 # in currentColor: nothing is loaded from LinkedIn or Telegram, so privacy is unchanged.
 SOCIAL = [
     ("https://www.linkedin.com/company/mnemecho", "LinkedIn",
@@ -122,7 +122,7 @@ def render(lang: str, name: str, meta: dict, body: str, site: dict, dev: bool = 
                 if name == "pricing" and not dev else "")
     # Pages in the band layout (site.css, .bands): every page of both sites today.
     bands = " bands" if name in BAND_PAGES else ""
-    social = "" if dev else " · " + social_links(lang)
+    social = " · " + social_links(lang)
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -189,6 +189,7 @@ ROOT_INDEX = """<!doctype html>
   <img class="logo-light" src="/assets/mnemecho-lockup.svg" alt="mnemEcho" width="220" height="45">
   <img class="logo-dark" src="/assets/mnemecho-lockup-dark.svg" alt="mnemEcho" width="220" height="45">
   <p><a href="/en/" hreflang="en">English</a> · <a href="/nl/" hreflang="nl" lang="nl">Nederlands</a></p>
+  <p>{social}</p>
 </main>
 </body>
 </html>
@@ -280,8 +281,9 @@ def build_one(site: dict, src: Path, out: Path, pages: list[str], dev: bool) -> 
             urls.append(site["base_url"] + url_of(lang, name))
     description = DEV_DESCRIPTION if dev else LEARNER_DESCRIPTION
     (out / "index.html").write_text(
-        ROOT_INDEX.format(base=site["base_url"], description=description), encoding="utf-8")
-    (out / "404.html").write_text(NOT_FOUND, encoding="utf-8")
+        ROOT_INDEX.format(base=site["base_url"], description=description, social=social_links("en")), encoding="utf-8")
+    (out / "404.html").write_text(
+        NOT_FOUND.replace("</main>", f"<p>{social_links('en')}</p>\n</main>"), encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['base_url']}/sitemap.xml\n")
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

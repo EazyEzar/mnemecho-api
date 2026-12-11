@@ -459,6 +459,7 @@ body.bands {
   text-decoration-thickness: 1.5px; text-underline-offset: 0.22em;
 }
 .page-root .chooser a:hover { color: var(--brand); text-decoration-color: var(--brand); }
+.page-root .chooser .social a { text-decoration: none; padding: 6px; }
 @media (prefers-reduced-motion: reduce) { .bands .toc a { transition: none; } }
 
 /* Responsive pass (2026-12-01): every card grid stacks under 768px with one gap, buttons go
