@@ -92,3 +92,9 @@
 /en/wa/* /en/?s=wa&c=:splat 302
 /nl/wa /nl/?s=wa 302
 /nl/wa/* /nl/?s=wa&c=:splat 302
+/ev /en/?s=ev 302
+/ev/* /en/?s=ev&c=:splat 302
+/en/ev /en/?s=ev 302
+/en/ev/* /en/?s=ev&c=:splat 302
+/nl/ev /nl/?s=ev 302
+/nl/ev/* /nl/?s=ev&c=:splat 302
