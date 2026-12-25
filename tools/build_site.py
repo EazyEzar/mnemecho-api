@@ -227,9 +227,13 @@ REDIRECTS = "".join(
 def redirects(site: dict) -> str:
     """The old API paths, then (phase 223) the short links a post or bio uses:
     /ig and /en/ig to the English home, /nl/ig to the Dutch, each with ?s=ig, and
-    /ig/<campaign> with &c=<campaign>. 302, so a code can be pointed elsewhere."""
+    /ig/<campaign> with &c=<campaign>. 302, so a code can be pointed elsewhere.
+    /ig/try/<ids> is the app's test page (its phrases by id, also the campaign); it
+    stands above /ig/*, since the first rule that fits is the one used. No /en or /nl
+    form: Cloudflare Pages allows 100 rules with a *."""
     out = REDIRECTS
     for code in site["source_codes"]:
+        out += f"/{code}/try/* {site['app_url']}try/:splat?s={code}&c=:splat 302\n"
         for prefix, lang in (("", "en"), ("/en", "en"), ("/nl", "nl")):
             out += (f"{prefix}/{code} /{lang}/?s={code} 302\n"
                     f"{prefix}/{code}/* /{lang}/?s={code}&c=:splat 302\n")
