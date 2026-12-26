@@ -237,7 +237,14 @@ def redirects(site: dict) -> str:
         for prefix, lang in (("", "en"), ("/en", "en"), ("/nl", "nl")):
             out += (f"{prefix}/{code} /{lang}/?s={code} 302\n"
                     f"{prefix}/{code}/* /{lang}/?s={code}&c=:splat 302\n")
-    return out
+    # Cloudflare counts every rule after the first one with a * against its 100, and drops
+    # what is over with no word (2026-12-26: /wa and /ev were gone). So the plain ones first.
+    rules = out.splitlines()
+    plain = [r for r in rules if "*" not in r]
+    starred = [r for r in rules if "*" in r]
+    if len(starred) > 100:
+        raise SystemExit(f"_redirects: {len(starred)} rules with a *, Cloudflare Pages takes 100")
+    return "\n".join(plain + starred) + "\n"
 
 HEADERS = f"""/*
   X-Content-Type-Options: nosniff
