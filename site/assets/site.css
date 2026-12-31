@@ -453,8 +453,7 @@ html:has(body.bands) { scroll-behavior: smooth; }
 .learn .band .doc h2 { margin: clamp(2.25rem, 1.75rem + 1.5vw, 3rem) 0 16px; }
 .learn .band .doc > h2:first-child { margin-top: 0; }
 .learn .brand { margin-left: -3px; }
-.learn .know { max-width: none; }
-.know li, .bands .foot p { text-wrap: balance; }
+.know li { text-wrap: balance; }
 
 .learn .learn-hero {
   text-align: left; justify-items: stretch; align-items: center;
@@ -591,3 +590,20 @@ html:has(body.bands) { scroll-behavior: smooth; }
 .bands .foot .foot-contact { order: 3; }
 .bands .foot .foot-legal { order: 2; }
 @media (max-width: 639px) { .bands .foot-contact { gap: 2px 20px; } .bands .foot .foot-legal a { display: inline-block; padding: 10px 2px; } }
+
+/* Good to know: the heading beside a plain list, a thin line between the points */
+.learn .band-know { display: grid; gap: 20px clamp(2rem, 4vw, 4rem); }
+.learn .band-know h2 { margin: 0; }
+.learn .know { display: block; max-width: 40rem; margin: 0; }
+.learn .know li {
+  background: none; border-radius: 0; box-shadow: none; padding: 18px 0; color: var(--ink); line-height: 1.5;
+  border-bottom: 1px solid var(--line);
+}
+.learn .know li:first-child { padding-top: 0; }
+.learn .know li::before { content: none; }
+.learn .know-ask { margin: 0; color: var(--ink); }
+@media (min-width: 768px) {
+  .learn .band-know { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .learn .band-know h2 { grid-row: 1 / span 2; }
+  .learn .know li:first-child { padding-top: 6px; }
+}
