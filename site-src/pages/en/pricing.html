@@ -7,17 +7,17 @@ description: mnemEcho prices: the learner app at EUR 7.99 a month or EUR 59.99 a
 </section>
 
 <section class="band band-price" aria-labelledby="app">
-<h2 id="app">The learner app</h2>
 <div class="pricing">
+<p class="checkout-note" id="checkout-note" role="status" hidden></p>
   <div class="trial">
-    <p class="trial-lead">Start with 7 days free, no card.</p>
+    <h2 class="trial-lead" id="app">Start with 7 days free, no card.</h2>
     <p>After that, 10 cards a day stay free for good, from levels A1 and A2, Target practice
-  and the pattern packs included. The plan opens every level and takes the daily limit
+  and the pattern packs included.</p>
+  </div>
+{{> plans}}<p class="plan-terms">The plan opens every level and takes the daily limit
   away. It renews automatically until you stop it,
   and you can stop any time from your account; it then runs to the end of the period you
   paid for.</p>
-  </div>
-{{> plans}}<p class="checkout-note" id="checkout-note" role="status" hidden></p>
 <div id="checkout" hidden data-env="{{paddle_env}}" data-token="{{paddle_token}}"
   data-month="{{price_month}}" data-year="{{price_year}}" data-account="{{account_url}}"></div>
 <p class="vat-note">Prices include VAT. Paddle, our merchant of record, takes the

@@ -6,14 +6,23 @@
 <title>Prijzen · mnemEcho</title>
 <meta name="description" content="De prijzen van mnemEcho: de leerapp voor EUR 7,99 per maand of EUR 59,99 per jaar na 7 dagen gratis proberen.">
 <link rel="canonical" href="https://mnemecho.com/nl/pricing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mnemEcho">
+<meta property="og:title" content="Prijzen · mnemEcho">
+<meta property="og:description" content="De prijzen van mnemEcho: de leerapp voor EUR 7,99 per maand of EUR 59,99 per jaar na 7 dagen gratis proberen.">
+<meta property="og:url" content="https://mnemecho.com/nl/pricing/">
+<meta property="og:image" content="https://mnemecho.com/assets/share-nl.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://mnemecho.com/en/pricing/"><link rel="alternate" hreflang="nl" href="https://mnemecho.com/nl/pricing/"><link rel="alternate" hreflang="x-default" href="https://mnemecho.com/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=66f460611e">
-<script src="/assets/site.js?v=b9592bfc2c" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=f3dbe0d753">
+<script src="/assets/site.js?v=e307bc6c27" defer></script>
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js" defer></script>
-<script src="/assets/checkout.js?v=c06852366c" defer></script>
+<script src="/assets/checkout.js?v=c845fcca51" defer></script>
 </head>
 <body class="page-pricing bands learn">
 <a class="skip" href="#main">Naar de inhoud</a>
@@ -22,7 +31,7 @@
     <img class="logo-light" src="/assets/mnemecho-lockup.svg" alt="mnemEcho" width="150" height="31">
     <img class="logo-dark" src="/assets/mnemecho-lockup-dark.svg" alt="" width="150" height="31">
   </a>
-  <nav class="nav"><a href="/nl/">Nederlands leren</a><a href="/nl/pricing/" aria-current="page">Prijzen</a></nav>
+  <nav class="nav"><a href="/nl/">Nederlands leren</a><a href="/nl/pricing/" aria-current="page">Prijzen</a><a class="nav-in" href="https://app.mnemecho.com/">Inloggen</a></nav>
   <a class="lang" href="/en/pricing/" hreflang="en" lang="en" data-lang="en">English</a>
 </header>
 <main id="main">
@@ -32,15 +41,12 @@
 </section>
 
 <section class="band band-price" aria-labelledby="app">
-<h2 id="app">De leerapp</h2>
 <div class="pricing">
+<p class="checkout-note" id="checkout-note" role="status" hidden></p>
   <div class="trial">
-    <p class="trial-lead">Begin met 7 dagen gratis, zonder creditcard.</p>
+    <h2 class="trial-lead" id="app">Begin met 7 dagen gratis, zonder creditcard.</h2>
     <p>Daarna blijven 10 kaarten per dag gratis, voor altijd, van de niveaus A1 en A2, met
-  <span lang="en">Target practice</span> en de patroonpakketten erbij. Het abonnement opent elk niveau en haalt de
-  daglimiet weg. Het verlengt automatisch tot je het
-  stopt, en stoppen kan altijd vanuit je account; het loopt dan door tot het einde van de
-  periode die je betaald hebt.</p>
+  <span lang="en">Target practice</span> en de patroonpakketten erbij.</p>
   </div>
 <table class="compare" role="table" aria-label="Gratis, per maand en per jaar vergeleken">
 <thead role="rowgroup">
@@ -48,24 +54,30 @@
     <td role="cell" class="corner"></td>
     <th scope="col" role="columnheader" class=""><span class="plan-name">Gratis</span>
       <span class="plan-price">€0</span> <span class="per">&nbsp;</span>
-      <a class="button secondary" href="https://app.mnemecho.com/">Begin gratis</a></th>
+      <span class="plan-note">&nbsp;</span>
+      <a class="button primary" href="https://app.mnemecho.com/">Begin gratis</a></th>
     <th scope="col" role="columnheader" class=""><span class="plan-name">Per maand</span>
       <span class="plan-price">€7,99</span> <span class="per">per maand</span>
+      <span class="plan-note">&nbsp;</span>
       <a class="button secondary" data-buy="month" href="https://account.mnemecho.com/plan/checkout?price=month">Kies per maand</a></th>
     <th scope="col" role="columnheader" class="best"><span class="plan-name">Per jaar</span>
       <span class="plan-price">€59,99</span> <span class="per">per jaar</span>
-      <a class="button primary" data-buy="year" href="https://account.mnemecho.com/plan/checkout?price=year">Kies per jaar</a></th>
+      <span class="plan-note">dat is €5 per maand</span>
+      <a class="button secondary" data-buy="year" href="https://account.mnemecho.com/plan/checkout?price=year">Kies per jaar</a></th>
   </tr>
 </thead>
 <tbody role="rowgroup">
-  <tr role="row"><th scope="row" role="rowheader">Kaarten per dag</th><td role="cell">10, hoogstens 3 nieuw</td><td role="cell">Geen daglimiet</td><td role="cell" class="best">Geen daglimiet</td></tr>
-  <tr role="row"><th scope="row" role="rowheader">Niveaus</th><td role="cell">A1 en A2</td><td role="cell">Elk niveau</td><td role="cell" class="best">Elk niveau</td></tr>
-  <tr role="row"><th scope="row" role="rowheader"><span lang="en">Target practice</span> en patroonpakketten</th><td role="cell">Inbegrepen</td><td role="cell">Inbegrepen</td><td role="cell" class="best">Inbegrepen</td></tr>
-  <tr role="row"><th scope="row" role="rowheader">Betaling</th><td role="cell">Nooit</td><td role="cell">Elke maand</td><td role="cell" class="best">Eens per jaar, €5 per maand</td></tr>
+  <tr role="row"><th scope="row" role="rowheader">Kaarten per dag <span class="row-note">Een kaart is een zin of woord om te zeggen</span></th><td role="cell">10, hoogstens 3 nieuw</td><td role="cell">Geen daglimiet</td><td role="cell" class="best">Geen daglimiet</td></tr>
+  <tr role="row"><th scope="row" role="rowheader">Niveaus <span class="row-note">A1 is het eerste niveau, C2 het hoogste</span></th><td role="cell">A1 en A2</td><td role="cell">Elk niveau</td><td role="cell" class="best">Elk niveau</td></tr>
+  <tr role="row"><th scope="row" role="rowheader"><span lang="en">Target practice</span> en patroonpakketten <span class="row-note">Extra oefenen op één klank of één grammaticapatroon</span></th><td role="cell">Inbegrepen</td><td role="cell">Inbegrepen</td><td role="cell" class="best">Inbegrepen</td></tr>
+  <tr role="row"><th scope="row" role="rowheader">Betaling</th><td role="cell">Nooit</td><td role="cell">Elke maand</td><td role="cell" class="best">Eens per jaar</td></tr>
   <tr role="row"><th scope="row" role="rowheader">Hoe lang</th><td role="cell">Voor altijd gratis</td><td role="cell">Stoppen kan altijd</td><td role="cell" class="best">Stoppen kan altijd</td></tr>
 </tbody>
 </table>
-<p class="checkout-note" id="checkout-note" role="status" hidden></p>
+<p class="plan-terms">Het abonnement opent elk niveau en haalt de
+  daglimiet weg. Het verlengt automatisch tot je het
+  stopt, en stoppen kan altijd vanuit je account; het loopt dan door tot het einde van de
+  periode die je betaald hebt.</p>
 <div id="checkout" hidden data-env="live" data-token="live_b505e2b1ecc9169ff37df2a7279"
   data-month="pri_01m7011atrcedmh0tf2hwf45kv" data-year="pri_01m7011b0646rmdevqzffz8qn2" data-account="https://account.mnemecho.com"></div>
 <p class="vat-note">Prijzen zijn inclusief btw. Paddle, onze <span lang="en">merchant of
@@ -85,7 +97,7 @@
 
 </main>
 <footer class="foot">
-  <p>mnemEcho is een product van Invership B.V. · KvK 97741876 · btw NL868210985B01 · Stationslaan 194, 4815 GW Breda</p>
+  <p>mnemEcho is een product van Invership B.V. · KvK 97741876 · btw NL868210985B01 · Stationslaan 194, 4815&nbsp;GW&nbsp;Breda</p>
   <p class="foot-contact"><a href="mailto:hello@mnemecho.com">hello@mnemecho.com</a><span class="social"><a href="https://www.linkedin.com/company/mnemecho" target="_blank" rel="noopener" aria-label="mnemEcho op LinkedIn" title="mnemEcho op LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM7 5.4a1.6 1.6 0 1 0 0 3.2a1.6 1.6 0 1 0 0-3.2zM5.6 10h2.8v8H5.6zM10.5 10h2.7v1.2c.5-.8 1.5-1.4 2.8-1.4c2.2 0 3.2 1.3 3.2 3.8V18h-2.8v-4c0-1.2-.4-1.9-1.4-1.9s-1.7.7-1.7 1.9v4h-2.8z"/></svg>LinkedIn</a><a href="https://t.me/mnemecho" target="_blank" rel="noopener" aria-label="mnemEcho op Telegram" title="mnemEcho op Telegram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM6.3 11.6l10.2-3.9c.5-.2.9.1.8.8l-1.7 8.1c-.1.6-.5.7-1 .5l-2.6-1.9-1.3 1.2c-.1.1-.3.3-.6.3l.2-2.7 4.9-4.4c.2-.2 0-.3-.3-.1l-6 3.8-2.6-.8c-.6-.2-.6-.6.1-.9z"/></svg>Telegram</a><a href="https://www.facebook.com/mnemEcho" target="_blank" rel="noopener" aria-label="mnemEcho op Facebook" title="mnemEcho op Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9c1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.5V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 12 2z"/></svg>Facebook</a></span></p>
   <p class="foot-legal"><a href="/nl/terms/">Voorwaarden</a> · <a href="/nl/privacy/">Privacy</a> · <a href="/nl/refunds/">Terugbetaling</a> · <a href="/nl/credits/">Credits</a></p>
 </footer>

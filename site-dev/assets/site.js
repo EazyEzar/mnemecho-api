@@ -72,10 +72,28 @@
   var active = null;
   var card = document.querySelector(".app-card");
   var head = document.querySelector(".wave-head");
+  var failed = document.documentElement.lang === "nl" ?
+    "De opname laadde niet. Controleer je verbinding en druk nog een keer." :
+    "The recording did not load. Check your connection and press again.";
+
+  // One quiet line per clip group, there from the start so a screen reader announces it.
+  document.querySelectorAll(".card-say, .strip, .piece-mark").forEach(function (group) {
+    var note = document.createElement(group.tagName === "P" ? "span" : "p");
+    note.className = "clip-note";
+    note.setAttribute("role", "status");
+    if (group.className === "card-say") group.after(note); else group.append(note);
+  });
+  function noteOf(button) {
+    var say = button.closest(".card-say");
+    return say ? say.nextElementSibling : button.closest(".strip, .piece-mark").querySelector(".clip-note");
+  }
 
   function stop() {
     audio.pause();
-    if (active) active.classList.remove("on");
+    if (active) {
+      active.classList.remove("on");
+      active.setAttribute("aria-pressed", "false");
+    }
     if (card) card.classList.remove("playing");
     active = null;
   }
@@ -91,19 +109,23 @@
   audio.addEventListener("ended", stop);
   audio.addEventListener("playing", follow);
   buttons.forEach(function (button) {
+    button.setAttribute("aria-pressed", "false");
     button.addEventListener("click", function () {
       var again = active === button;
       stop();
       if (again) return;
       active = button;
       button.classList.add("on");
+      button.setAttribute("aria-pressed", "true");
       button.classList.remove("failed");
+      noteOf(button).textContent = "";
       if (card && button.hasAttribute("data-wave")) card.classList.add("playing");
       audio.src = button.getAttribute("data-play");
       audio.play().catch(function () {
         if (active !== button) return; // stopped by another press, not a failure
         stop();
         button.classList.add("failed");
+        noteOf(button).textContent = failed;
       });
     });
   });

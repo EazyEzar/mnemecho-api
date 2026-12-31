@@ -29,6 +29,7 @@
     note.textContent = text;
     note.setAttribute("data-kind", kind || "info");
     note.hidden = false;
+    note.scrollIntoView({ block: "nearest" });
   }
 
   function readToken(token) {
