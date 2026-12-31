@@ -6,14 +6,23 @@
 <title>Pricing · mnemEcho</title>
 <meta name="description" content="mnemEcho prices: the learner app at EUR 7.99 a month or EUR 59.99 a year after a 7 day free trial.">
 <link rel="canonical" href="https://mnemecho.com/en/pricing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mnemEcho">
+<meta property="og:title" content="Pricing · mnemEcho">
+<meta property="og:description" content="mnemEcho prices: the learner app at EUR 7.99 a month or EUR 59.99 a year after a 7 day free trial.">
+<meta property="og:url" content="https://mnemecho.com/en/pricing/">
+<meta property="og:image" content="https://mnemecho.com/assets/share-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://mnemecho.com/en/pricing/"><link rel="alternate" hreflang="nl" href="https://mnemecho.com/nl/pricing/"><link rel="alternate" hreflang="x-default" href="https://mnemecho.com/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=66f460611e">
-<script src="/assets/site.js?v=b9592bfc2c" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=f3dbe0d753">
+<script src="/assets/site.js?v=e307bc6c27" defer></script>
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js" defer></script>
-<script src="/assets/checkout.js?v=c06852366c" defer></script>
+<script src="/assets/checkout.js?v=c845fcca51" defer></script>
 </head>
 <body class="page-pricing bands learn">
 <a class="skip" href="#main">Skip to content</a>
@@ -22,7 +31,7 @@
     <img class="logo-light" src="/assets/mnemecho-lockup.svg" alt="mnemEcho" width="150" height="31">
     <img class="logo-dark" src="/assets/mnemecho-lockup-dark.svg" alt="" width="150" height="31">
   </a>
-  <nav class="nav"><a href="/en/">Learn Dutch</a><a href="/en/pricing/" aria-current="page">Pricing</a></nav>
+  <nav class="nav"><a href="/en/">Learn Dutch</a><a href="/en/pricing/" aria-current="page">Pricing</a><a class="nav-in" href="https://app.mnemecho.com/">Sign in</a></nav>
   <a class="lang" href="/nl/pricing/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a>
 </header>
 <main id="main">
@@ -32,15 +41,12 @@
 </section>
 
 <section class="band band-price" aria-labelledby="app">
-<h2 id="app">The learner app</h2>
 <div class="pricing">
+<p class="checkout-note" id="checkout-note" role="status" hidden></p>
   <div class="trial">
-    <p class="trial-lead">Start with 7 days free, no card.</p>
+    <h2 class="trial-lead" id="app">Start with 7 days free, no card.</h2>
     <p>After that, 10 cards a day stay free for good, from levels A1 and A2, Target practice
-  and the pattern packs included. The plan opens every level and takes the daily limit
-  away. It renews automatically until you stop it,
-  and you can stop any time from your account; it then runs to the end of the period you
-  paid for.</p>
+  and the pattern packs included.</p>
   </div>
 <table class="compare" role="table" aria-label="Free, monthly and yearly compared">
 <thead role="rowgroup">
@@ -48,24 +54,30 @@
     <td role="cell" class="corner"></td>
     <th scope="col" role="columnheader" class=""><span class="plan-name">Free</span>
       <span class="plan-price">€0</span> <span class="per">&nbsp;</span>
-      <a class="button secondary" href="https://app.mnemecho.com/">Start free</a></th>
+      <span class="plan-note">&nbsp;</span>
+      <a class="button primary" href="https://app.mnemecho.com/">Start free</a></th>
     <th scope="col" role="columnheader" class=""><span class="plan-name">Monthly</span>
       <span class="plan-price">€7.99</span> <span class="per">a month</span>
+      <span class="plan-note">&nbsp;</span>
       <a class="button secondary" data-buy="month" href="https://account.mnemecho.com/plan/checkout?price=month">Choose monthly</a></th>
     <th scope="col" role="columnheader" class="best"><span class="plan-name">Yearly</span>
       <span class="plan-price">€59.99</span> <span class="per">a year</span>
-      <a class="button primary" data-buy="year" href="https://account.mnemecho.com/plan/checkout?price=year">Choose yearly</a></th>
+      <span class="plan-note">that is €5 a month</span>
+      <a class="button secondary" data-buy="year" href="https://account.mnemecho.com/plan/checkout?price=year">Choose yearly</a></th>
   </tr>
 </thead>
 <tbody role="rowgroup">
-  <tr role="row"><th scope="row" role="rowheader">Cards a day</th><td role="cell">10, up to 3 new</td><td role="cell">No daily limit</td><td role="cell" class="best">No daily limit</td></tr>
-  <tr role="row"><th scope="row" role="rowheader">Levels</th><td role="cell">A1 and A2</td><td role="cell">Every level</td><td role="cell" class="best">Every level</td></tr>
-  <tr role="row"><th scope="row" role="rowheader">Target practice and pattern packs</th><td role="cell">Included</td><td role="cell">Included</td><td role="cell" class="best">Included</td></tr>
-  <tr role="row"><th scope="row" role="rowheader">Billed</th><td role="cell">Never</td><td role="cell">Every month</td><td role="cell" class="best">Once a year, €5 a month</td></tr>
+  <tr role="row"><th scope="row" role="rowheader">Cards a day <span class="row-note">One card is one phrase or word to say</span></th><td role="cell">10, up to 3 new</td><td role="cell">No daily limit</td><td role="cell" class="best">No daily limit</td></tr>
+  <tr role="row"><th scope="row" role="rowheader">Levels <span class="row-note">A1 is the first level, C2 the highest</span></th><td role="cell">A1 and A2</td><td role="cell">Every level</td><td role="cell" class="best">Every level</td></tr>
+  <tr role="row"><th scope="row" role="rowheader">Target practice and pattern packs <span class="row-note">Extra practice on one sound or one grammar pattern</span></th><td role="cell">Included</td><td role="cell">Included</td><td role="cell" class="best">Included</td></tr>
+  <tr role="row"><th scope="row" role="rowheader">Billed</th><td role="cell">Never</td><td role="cell">Every month</td><td role="cell" class="best">Once a year</td></tr>
   <tr role="row"><th scope="row" role="rowheader">How long</th><td role="cell">Free for good</td><td role="cell">Stop any time</td><td role="cell" class="best">Stop any time</td></tr>
 </tbody>
 </table>
-<p class="checkout-note" id="checkout-note" role="status" hidden></p>
+<p class="plan-terms">The plan opens every level and takes the daily limit
+  away. It renews automatically until you stop it,
+  and you can stop any time from your account; it then runs to the end of the period you
+  paid for.</p>
 <div id="checkout" hidden data-env="live" data-token="live_b505e2b1ecc9169ff37df2a7279"
   data-month="pri_01m7011atrcedmh0tf2hwf45kv" data-year="pri_01m7011b0646rmdevqzffz8qn2" data-account="https://account.mnemecho.com"></div>
 <p class="vat-note">Prices include VAT. Paddle, our merchant of record, takes the
@@ -86,7 +98,7 @@
 
 </main>
 <footer class="foot">
-  <p>mnemEcho is a product of Invership B.V. · KvK 97741876 · VAT NL868210985B01 · Stationslaan 194, 4815 GW Breda</p>
+  <p>mnemEcho is a product of Invership B.V. · KvK 97741876 · VAT NL868210985B01 · Stationslaan 194, 4815&nbsp;GW&nbsp;Breda</p>
   <p class="foot-contact"><a href="mailto:hello@mnemecho.com">hello@mnemecho.com</a><span class="social"><a href="https://www.linkedin.com/company/mnemecho" target="_blank" rel="noopener" aria-label="mnemEcho on LinkedIn" title="mnemEcho on LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM7 5.4a1.6 1.6 0 1 0 0 3.2a1.6 1.6 0 1 0 0-3.2zM5.6 10h2.8v8H5.6zM10.5 10h2.7v1.2c.5-.8 1.5-1.4 2.8-1.4c2.2 0 3.2 1.3 3.2 3.8V18h-2.8v-4c0-1.2-.4-1.9-1.4-1.9s-1.7.7-1.7 1.9v4h-2.8z"/></svg>LinkedIn</a><a href="https://t.me/mnemecho" target="_blank" rel="noopener" aria-label="mnemEcho on Telegram" title="mnemEcho on Telegram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM6.3 11.6l10.2-3.9c.5-.2.9.1.8.8l-1.7 8.1c-.1.6-.5.7-1 .5l-2.6-1.9-1.3 1.2c-.1.1-.3.3-.6.3l.2-2.7 4.9-4.4c.2-.2 0-.3-.3-.1l-6 3.8-2.6-.8c-.6-.2-.6-.6.1-.9z"/></svg>Telegram</a><a href="https://www.facebook.com/mnemEcho" target="_blank" rel="noopener" aria-label="mnemEcho on Facebook" title="mnemEcho on Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9c1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.5V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 12 2z"/></svg>Facebook</a></span></p>
   <p class="foot-legal"><a href="/en/terms/">Terms</a> · <a href="/en/privacy/">Privacy</a> · <a href="/en/refunds/">Refunds</a> · <a href="/en/credits/">Credits</a></p>
 </footer>

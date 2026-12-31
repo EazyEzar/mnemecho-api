@@ -31,6 +31,8 @@ CHROME = {
     "en": {
         "nav": [("", "Learn Dutch"), ("pricing", "Pricing")],
         "dev_nav": [("", "Pronunciation API"), ("docs", "Docs"), ("pricing", "Plans"), ("status", "Status")],
+        "sign_in": "Sign in",
+        "toc": "On this page",
         "switch": "Nederlands",
         "legal": [("terms", "Terms"), ("privacy", "Privacy"), ("refunds", "Refunds"), ("credits", "Credits")],
         "company": "mnemEcho is a product of",
@@ -41,6 +43,8 @@ CHROME = {
     "nl": {
         "nav": [("", "Nederlands leren"), ("pricing", "Prijzen")],
         "dev_nav": [("", "Uitspraak-API"), ("docs", "Docs"), ("pricing", "Abonnementen"), ("status", "Status")],
+        "sign_in": "Inloggen",
+        "toc": "Op deze pagina",
         "switch": "English",
         "legal": [("terms", "Voorwaarden"), ("privacy", "Privacy"), ("refunds", "Terugbetaling"), ("credits", "Credits")],
         "company": "mnemEcho is een product van",
@@ -111,13 +115,75 @@ def fill(text: str, site: dict) -> str:
 BAND_PAGES = {"", "pricing", "terms", "privacy", "refunds", "credits", "docs", "status"}
 
 
-def render(lang: str, name: str, meta: dict, body: str, site: dict, dev: bool = False) -> str:
+def postcode_together(address: str) -> str:
+    """'4815 GW Breda' stays on one line, so the town never stands alone under the rest."""
+    street, _, town = html.escape(address).rpartition(", ")
+    return f"{street}, " + town.replace(" ", "&nbsp;")
+
+
+def header(lang: str, name: str, site: dict, dev: bool = False) -> str:
+    """The logo, the menu and the language switch. The learner site's menu ends with Sign
+    in, the app's own address: it opens the app, or the sign in page first."""
     c = CHROME[lang]
     other = "nl" if lang == "en" else "en"
     current = ' aria-current="page"'
     nav = "".join(
         f'<a href="{url_of(lang, n)}"{current if n == name else ""}>{label}</a>'
         for n, label in c["dev_nav" if dev else "nav"])
+    if not dev:
+        nav += f'<a class="nav-in" href="{site["app_url"]}">{c["sign_in"]}</a>'
+    twin = "" if name == "404" else name
+    return f"""<header class="top">
+  <a class="brand" href="{url_of(lang, "")}" aria-label="mnemEcho">
+    <img class="logo-light" src="/assets/mnemecho-lockup.svg" alt="mnemEcho" width="150" height="31">
+    <img class="logo-dark" src="/assets/mnemecho-lockup-dark.svg" alt="" width="150" height="31">
+  </a>
+  <nav class="nav">{nav}</nav>
+  <a class="lang" href="{url_of(other, twin)}" hreflang="{other}" lang="{other}" data-lang="{other}">{c["switch"]}</a>
+</header>"""
+
+
+def share_tags(title: str, description: str, lang: str, url: str, site: dict) -> str:
+    """What a chat or a feed shows for a shared link (tools/share_image.py makes the picture)."""
+    e = html.escape
+    picture = f'{site["base_url"]}/assets/share-{lang}.png'
+    return "\n".join([
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="mnemEcho">',
+        f'<meta property="og:title" content="{e(title)}">',
+        f'<meta property="og:description" content="{e(description)}">',
+        f'<meta property="og:url" content="{url}">',
+        f'<meta property="og:image" content="{picture}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta name="twitter:card" content="summary_large_image">']) + "\n"
+
+
+TOC_PAGES = {"terms", "privacy"}
+
+
+def with_contents(body: str, label: str) -> str:
+    """A legal page with a list of its own headings beside the text. Headings without an
+    id get one: a7 for 'A7. Payment', else the place in the page."""
+    links = []
+
+    def one(m: re.Match) -> str:
+        level, attrs, text = m.groups()
+        found = re.search(r'id="([^"]+)"', attrs)
+        clause = re.match(r"([A-Z]\d+)\.", text)
+        anchor = found.group(1) if found else clause.group(1).lower() if clause else f"part-{len(links) + 1}"
+        links.append(f'<li><a class="{"toc-sub" if level == "3" else "toc-part"}" href="#{anchor}">{text}</a></li>')
+        return f'<h{level} id="{anchor}">{text}</h{level}>'
+
+    body = re.sub(r"<h([23])([^>]*)>(.*?)</h\1>", one, body)
+    nav = (f'<nav class="page-toc" aria-label="{label}"><p>{label}</p><ul>' + "".join(links) + "</ul></nav>\n")
+    if '<section class="band band-doc">\n' not in body:
+        raise ValueError("a page with contents needs a band-doc section")
+    return body.replace('<section class="band band-doc">\n', '<section class="band band-doc has-toc">\n' + nav, 1)
+
+
+def render(lang: str, name: str, meta: dict, body: str, site: dict, dev: bool = False) -> str:
+    c = CHROME[lang]
     # The developer site has its own API terms; every other legal page is mnemecho.com's.
     legal = " · ".join(
         f'<a href="{url_of(lang, n) if (n == "terms" or not dev) else site["learner_url"] + url_of(lang, n)}">{label}</a>'
@@ -135,6 +201,9 @@ def render(lang: str, name: str, meta: dict, body: str, site: dict, dev: bool = 
     bands = " bands" if name in BAND_PAGES else ""
     # .learn: mnemecho.com's own layout; the API site keeps the centred one.
     bands += "" if dev else " learn"
+    if not dev and name in TOC_PAGES:
+        body = with_contents(body, c["toc"])
+    share = "" if dev else share_tags(title, meta["description"], lang, site["base_url"] + url_of(lang, name), site)
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -143,7 +212,7 @@ def render(lang: str, name: str, meta: dict, body: str, site: dict, dev: bool = 
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(meta["description"])}">
 <link rel="canonical" href="{site["base_url"]}{url_of(lang, name)}">
-{alternates}<link rel="alternate" hreflang="x-default" href="{site["base_url"]}/">
+{share}{alternates}<link rel="alternate" hreflang="x-default" href="{site["base_url"]}/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -152,19 +221,12 @@ def render(lang: str, name: str, meta: dict, body: str, site: dict, dev: bool = 
 {checkout}</head>
 <body class="page-{name or ('api' if dev else 'home')}{bands}">
 <a class="skip" href="#main">{c["skip"]}</a>
-<header class="top">
-  <a class="brand" href="{url_of(lang, "")}" aria-label="mnemEcho">
-    <img class="logo-light" src="/assets/mnemecho-lockup.svg" alt="mnemEcho" width="150" height="31">
-    <img class="logo-dark" src="/assets/mnemecho-lockup-dark.svg" alt="" width="150" height="31">
-  </a>
-  <nav class="nav">{nav}</nav>
-  <a class="lang" href="{url_of(other, name)}" hreflang="{other}" lang="{other}" data-lang="{other}">{c["switch"]}</a>
-</header>
+{header(lang, name, site, dev)}
 <main id="main">
 {draft}{fill(include(body, lang), site)}
 </main>
 <footer class="foot">
-  <p>{c["company"]} {html.escape(site["company"])} · KvK {site["kvk"]} · {c["vat"]} {site["vat"]} · {html.escape(site["address"])}</p>
+  <p>{c["company"]} {html.escape(site["company"])} · KvK {site["kvk"]} · {c["vat"]} {site["vat"]} · {postcode_together(site["address"])}</p>
   <p class="foot-contact"><a href="mailto:{site["contact"]}">{site["contact"]}</a>{social_links(lang, named=True)}</p>
   <p class="foot-legal">{legal}</p>
 </footer>
@@ -180,7 +242,7 @@ ROOT_INDEX = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mnemEcho</title>
 <meta name="description" content="{description}">
-<link rel="alternate" hreflang="en" href="{base}/en/">
+{share}<link rel="alternate" hreflang="en" href="{base}/en/">
 <link rel="alternate" hreflang="nl" href="{base}/nl/">
 <link rel="alternate" hreflang="x-default" href="{base}/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -211,11 +273,15 @@ ROOT_INDEX = """<!doctype html>
 NOT_FOUND = """<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Not found · mnemEcho</title><link rel="stylesheet" href="/assets/site.css"></head>
-<body class="page-root"><main id="main" class="chooser">
+<title>Not found · mnemEcho</title><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script></head>
+<body class="page-404 bands{learn}">
+{header}
+<main id="main"><section class="page-head">
 <h1>Not found</h1>
-<p>This page does not exist. <a href="/en/">Home</a> · <a href="/nl/" lang="nl">Naar de startpagina</a></p>
-</main></body></html>
+<p class="lead">This page does not exist. <a href="/en/">Home</a> · <a href="/nl/" lang="nl">Naar de startpagina</a></p>
+<p>{social}</p>
+</section></main></body></html>
 """
 
 PADDLE_JS = "https://cdn.paddle.com/paddle/v2/paddle.js"
@@ -305,9 +371,12 @@ def build_one(site: dict, src: Path, out: Path, pages: list[str], dev: bool) -> 
             urls.append(site["base_url"] + url_of(lang, name))
     description = DEV_DESCRIPTION if dev else LEARNER_DESCRIPTION
     (out / "index.html").write_text(
-        ROOT_INDEX.format(base=site["base_url"], description=description, social=social_links("en")), encoding="utf-8")
+        ROOT_INDEX.format(
+            base=site["base_url"], description=description, social=social_links("en"),
+            share="" if dev else share_tags("mnemEcho", description, "en", site["base_url"] + "/", site)), encoding="utf-8")
     (out / "404.html").write_text(
-        NOT_FOUND.replace("</main>", f"<p>{social_links('en')}</p>\n</main>"), encoding="utf-8")
+        NOT_FOUND.format(
+            header=header("en", "404", site, dev), learn="" if dev else " learn", social=social_links("en")), encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['base_url']}/sitemap.xml\n")
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
