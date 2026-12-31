@@ -3,6 +3,11 @@
 @font-face { font-family: "Lora"; src: url("fonts/lora-italic.woff2") format("woff2");
   font-weight: 400 700; font-style: italic; font-display: swap; }
 
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3-latin-ext.woff2") format("woff2");
+  font-weight: 400 700; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3-latin.woff2") format("woff2");
+  font-weight: 400 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root {
   --bg: #f4f5f8; --surface: #ffffff; --ink: #1b1e24; --muted: #555d6b;
   --line: #dde1e8; --brand: #2c69a7; --brand-ink: #0c1624; --accent: #955f1d;
@@ -29,7 +34,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font: 400 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 400 1.125rem/1.6 "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 a { color: var(--brand); text-underline-offset: 0.15em; }
 a:hover { text-decoration-thickness: 2px; }
@@ -44,7 +49,7 @@ img { max-width: 100%; height: auto; }
 :root[data-theme="dark"] .logo-light { display: none; }
 :root[data-theme="dark"] .logo-dark { display: inline; }
 
-.skip { position: absolute; left: -999px; top: 0; }
+.skip { position: absolute; left: -999px; top: 0; padding: 8px 12px; }
 .skip:focus { left: 16px; top: 8px; background: var(--surface); padding: 8px 12px; z-index: 10; }
 
 .top {
@@ -132,16 +137,6 @@ th { font-weight: 700; }
 
 .chooser { text-align: center; padding-top: 18vh; }
 
-.trial { padding: 28px; display: grid; gap: 12px; align-content: start; justify-items: start; background: var(--code-bg); }
-.trial p { margin: 0; }
-.trial-lead { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; font-size: 1.45rem; line-height: 1.2; color: var(--brand-ink); text-wrap: balance; }
-.trial .button { margin-top: 8px; }
-.plans { display: grid; }
-.plan { padding: 28px; border-top: 1px solid var(--line); }
-.plan h3 { margin: 0; font-size: 1rem; color: var(--muted); }
-.plan .price { margin: 6px 0 10px; font-size: 2.25rem; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-.plan p:last-of-type { margin: 0; }
-.per { font-size: 1rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
 
 .button { transition: filter 160ms ease-out, transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 160ms ease-out; }
 .button.primary:hover { filter: brightness(1.1); }
@@ -160,7 +155,6 @@ html { accent-color: var(--brand); caret-color: var(--brand); scrollbar-color: v
 }
 
 /* Phase 187: Paddle's checkout on the pricing page */
-.plan .button { margin-top: 14px; }
 .checkout-note { margin: 12px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--code-bg); border: 1px solid var(--line); }
 .checkout-note[data-kind="error"] { border-color: color-mix(in srgb, #c0392b 50%, var(--line)); }
 
@@ -169,18 +163,15 @@ html { accent-color: var(--brand); caret-color: var(--brand); scrollbar-color: v
    every rule is scoped to .bands so Pricing and the legal pages keep their own look. */
 html:has(body.bands) { scroll-behavior: smooth; }
 .bands {
-  --gutter: max(1.25rem, calc((100% - var(--wide)) / 2)); --band: clamp(5rem, 3rem + 7vw, 9rem);
+  --gutter: max(1.25rem, calc((100% - var(--wide)) / 2)); --band: clamp(3.5rem, 2.25rem + 4vw, 5.5rem);
   --hair: color-mix(in srgb, var(--line) 75%, transparent);
   --lift: 0 1px 2px color-mix(in srgb, var(--brand-ink) 5%, transparent),
           0 24px 48px -28px color-mix(in srgb, var(--brand-ink) 22%, transparent);
 }
-body.bands {
-  background: radial-gradient(64rem 34rem at 50% -4rem, color-mix(in srgb, var(--brand) 11%, transparent), transparent 70%) no-repeat, var(--bg);
-}
 .bands main { max-width: none; padding: 0; }
-.bands main p { line-height: 1.7; }
+.bands main p { line-height: 1.6; text-wrap: pretty; }
 
-.bands .top { padding: 20px; }
+.bands .top { padding: 20px 0; max-width: none; margin: 0 var(--gutter); }
 .bands .lang { border-color: var(--hair); background: var(--surface); padding: 6px 14px; }
 .bands .lang:hover { border-color: color-mix(in srgb, var(--brand) 40%, transparent); }
 
@@ -191,7 +182,7 @@ body.bands {
 }
 .bands .tagline { font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3rem); }
 .learn-hero h1 {
-  font-size: clamp(2.75rem, 1.5rem + 5.4vw, 5.5rem); line-height: 1.02; letter-spacing: -0.035em;
+  font-size: clamp(2.75rem, 1.5rem + 5.4vw, 5.5rem); line-height: 1.02; letter-spacing: -0.02em;
   max-width: 13ch; text-wrap: balance; margin: 20px auto 0;
 }
 .learn-hero .lead {
@@ -209,8 +200,6 @@ body.bands {
 .learn-hero .button { padding: 16px 34px; font-size: 1.125rem; }
 .bands .button.primary {
   background: var(--brand); color: var(--bg); border-color: var(--brand);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--brand-ink) 12%, transparent),
-              0 12px 28px -12px color-mix(in srgb, var(--brand) 75%, transparent);
 }
 .bands .button.primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .bands .button.secondary {
@@ -231,52 +220,13 @@ body.bands {
 .band { padding: var(--band) var(--gutter); }
 .band-price { background: var(--surface); }
 .band h2 {
-  font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 1.08; letter-spacing: -0.028em;
+  font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 1.08; letter-spacing: -0.02em;
   text-align: center; text-wrap: balance; margin: 0 auto clamp(3rem, 2rem + 3vw, 4.5rem);
   scroll-margin-top: 24px;
 }
 
-/* How it works: three cards, one column on a phone */
-.route { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; counter-reset: stop; }
-.route li {
-  counter-increment: stop; background: var(--surface); border-radius: 20px;
-  padding: clamp(28px, 1.5rem + 1.2vw, 40px); box-shadow: 0 0 0 1px var(--hair), var(--lift);
-}
-.route li::before {
-  content: counter(stop); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
-  margin-bottom: 28px; background: color-mix(in srgb, var(--brand) 12%, var(--surface)); color: var(--brand);
-  font: 700 1.125rem/1 "Bricolage Grotesque", system-ui, sans-serif;
-}
-.route h3 { margin: 0 0 10px; font-size: 1.3125rem; letter-spacing: -0.012em; line-height: 1.25; }
-.route p { margin: 0; color: var(--muted); font-size: 1.0625rem; }
 
-/* The price: the free start, two plan cards, the payment note under them */
 .pricing { max-width: 52rem; margin: 0 auto; display: grid; gap: clamp(2.5rem, 1.5rem + 2.5vw, 4rem); }
-.bands .trial {
-  background: none; padding: 0; display: grid; justify-items: center; text-align: center; gap: 14px;
-}
-.bands .trial p { margin: 0; }
-.bands .trial-lead { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem); letter-spacing: -0.02em; line-height: 1.15; }
-.bands .trial p:not(.trial-lead) { color: var(--muted); max-width: 32rem; text-wrap: pretty; }
-.bands .trial .button { margin-top: 14px; }
-.bands .plans { display: grid; gap: 20px; border: 0; align-items: stretch; }
-.bands .plan {
-  border: 0; border-radius: 22px; padding: clamp(28px, 1.5rem + 1.6vw, 44px);
-  background: var(--bg); box-shadow: 0 0 0 1px var(--hair);
-}
-.bands .plan + .plan { border: 0; }
-.bands .plan-best {
-  background: var(--surface);
-  box-shadow: 0 0 0 2px var(--brand), 0 28px 56px -28px color-mix(in srgb, var(--brand) 55%, transparent);
-}
-.bands .plan h3 { margin: 0; font-size: 1.0625rem; color: var(--muted); letter-spacing: 0.01em; }
-.bands .plan-best h3 { color: var(--brand); }
-.bands .plan .price {
-  white-space: nowrap; font-size: clamp(2.5rem, 2rem + 1.4vw, 3.25rem); letter-spacing: -0.035em;
-  line-height: 1; margin: 20px 0 16px; font-variant-numeric: tabular-nums;
-}
-.bands .plan .per { font-size: 1rem; letter-spacing: 0; margin-left: 4px; }
-.bands .plan p:last-of-type { margin: 0; color: var(--muted); }
 .vat-note {
   margin: 0 auto; max-width: 40rem; text-align: center; font-size: 0.875rem; color: var(--muted); text-wrap: pretty;
 }
@@ -294,7 +244,7 @@ body.bands {
 }
 .bands .foot p { margin: 0; }
 .bands .foot p:last-child { font-size: 0.9375rem; }
-.bands .foot p:first-child { font-size: 0.8125rem; opacity: 0.85; }
+.bands .foot p:first-child { font-size: 0.9375rem; }
 .bands .foot a { color: var(--muted); text-decoration: none; padding: 4px 2px; transition: color 160ms ease-out; }
 .bands .foot a:hover { color: var(--brand); }
 .foot .social { display: inline-flex; gap: 6px; vertical-align: middle; }
@@ -309,14 +259,9 @@ body.bands {
 
 /* Pricing: a centred page title */
 .page-head { text-align: center; padding: clamp(3.5rem, 2rem + 4.5vw, 6rem) var(--gutter) 0; }
-.page-head h1 { font-size: clamp(2.25rem, 1.75rem + 2vw, 3.25rem); line-height: 1.05; letter-spacing: -0.03em; margin: 0; }
+.page-head h1 { font-size: clamp(2.25rem, 1.75rem + 2vw, 3.25rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
 .page-head + .band-price { margin-top: clamp(2.5rem, 1.5rem + 2vw, 3.5rem); padding-top: clamp(4rem, 2.5rem + 4vw, 6.5rem); }
 
-/* Plan cards that carry a buy button: the button sits on the card's foot */
-.bands .plan { display: flex; flex-direction: column; }
-.bands .plan p:has(+ .button) { margin-bottom: 28px; }
-.bands .plan .button { margin-top: auto; align-self: stretch; }
-.bands .trial p:not(.trial-lead) { max-width: 36rem; }
 .bands .checkout-note { margin: 0 auto; max-width: 40rem; text-align: center; }
 .bands .checkout-note[hidden] { display: none; }
 
@@ -399,7 +344,7 @@ body.bands {
   text-decoration-thickness: 1.5px; text-underline-offset: 0.22em;
 }
 .bands .card a:hover, .bands .band-code a:hover { color: var(--brand); text-decoration-color: var(--brand); }
-.bands .card .price { font-size: 2rem; letter-spacing: -0.03em; margin: 8px 0 4px; color: var(--brand-ink); }
+.bands .card .price { font-size: 2rem; letter-spacing: -0.02em; margin: 8px 0 4px; color: var(--brand-ink); }
 .bands .card.soon .price { color: var(--muted); }
 .bands .card.soon { background: transparent; box-shadow: none; border: 1px dashed color-mix(in srgb, var(--line) 90%, transparent); }
 .bands .badge {
@@ -448,11 +393,11 @@ body.bands {
 
 /* Language chooser and Not found: centred on the same quiet page */
 .page-root {
-  background: radial-gradient(64rem 34rem at 50% -4rem, color-mix(in srgb, var(--brand) 11%, transparent), transparent 70%) no-repeat, var(--bg);
+  background: var(--bg);
   min-height: 100vh;
 }
 .page-root .chooser { max-width: 40rem; padding: 22vh 20px 64px; display: grid; justify-items: center; gap: 20px; }
-.page-root .chooser h1 { font-size: clamp(2.25rem, 1.75rem + 2vw, 3.25rem); letter-spacing: -0.03em; margin: 0; }
+.page-root .chooser h1 { font-size: clamp(2.25rem, 1.75rem + 2vw, 3.25rem); letter-spacing: -0.02em; margin: 0; }
 .page-root .chooser p { margin: 0; font-size: 1.125rem; color: var(--muted); line-height: 1.7; }
 .page-root .chooser a {
   color: var(--ink); font-weight: 600; text-decoration-color: color-mix(in srgb, var(--brand) 55%, transparent);
@@ -466,10 +411,8 @@ body.bands {
    full width under 640px, the hero type steps down for phones, tap targets reach 44px. */
 .bands { --stack-gap: 20px; }
 @media (min-width: 768px) { .bands { --stack-gap: 24px; } }
-.route, .bands .plans, .know, .bands .grid { grid-template-columns: 1fr; gap: var(--stack-gap); }
+.know, .bands .grid { grid-template-columns: 1fr; gap: var(--stack-gap); }
 @media (min-width: 768px) {
-  .route { grid-template-columns: repeat(3, 1fr); }
-  .bands .plans { grid-template-columns: 1fr 1fr; }
   .know { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
   .bands .grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .bands .grid.two, .bands .grid.four { grid-template-columns: repeat(2, 1fr); }
@@ -484,16 +427,167 @@ body.bands {
 
 @media (max-width: 639px) {
   .learn-hero { padding-top: clamp(3rem, 2rem + 4vw, 4rem); }
-  .learn-hero h1 { font-size: clamp(2.125rem, 0.9rem + 7vw, 2.75rem); letter-spacing: -0.03em; max-width: none; }
+  .learn-hero h1 { font-size: clamp(2.125rem, 0.9rem + 7vw, 2.75rem); letter-spacing: -0.02em; max-width: none; }
   .page-api .learn-hero h1 { font-size: clamp(1.875rem, 0.85rem + 6vw, 2.5rem); max-width: none; }
   .learn-hero .lead { font-size: 1.0625rem; }
   .learn-hero .cta { flex-direction: column; align-items: stretch; width: 100%; max-width: 28rem; gap: 12px; margin-top: 36px; }
   .bands .button { width: 100%; }
-  .bands .trial { justify-items: stretch; }
-  .bands .trial .button { margin-top: 10px; }
   .bands .nav a { padding: 12px 0; }
   .bands .brand { min-height: 44px; align-items: center; }
   .bands .lang { padding: 10px 16px; }
   .bands .foot p:last-child a { display: inline-block; padding: 10px 4px; }
   .bands .foot p:last-child { line-height: 1.4; text-wrap: balance; }
 }
+
+/* mnemecho.com's own layout (2026-12-31, .learn; the API site keeps the centred one). One
+   left edge for the whole page, and one real phrase carried through it: scored in the hero
+   card, taken apart in How it works. Every number and mark is the app's own for one attempt. */
+.learn { --wide: 70rem; }
+.learn .band h2, .learn .page-head, .learn .know-ask { text-align: left; }
+.learn .band h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); margin: 0 0 clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); }
+.learn .page-head { padding-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+.learn .page-head + .band { margin-top: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); padding-top: clamp(2.5rem, 2rem + 2vw, 4rem); }
+.learn .doc { margin: 0; max-width: 38rem; }
+.doc li { text-wrap: pretty; }
+.learn.page-pricing .band h2, .learn .band .doc h2 { font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem); }
+.learn .band .doc h2 { margin: clamp(2.25rem, 1.75rem + 1.5vw, 3rem) 0 16px; }
+.learn .band .doc > h2:first-child { margin-top: 0; }
+.learn .brand { margin-left: -3px; }
+.learn .know { max-width: none; }
+.know li, .bands .foot p { text-wrap: balance; }
+
+.learn .learn-hero {
+  text-align: left; justify-items: stretch; align-items: center;
+  grid-template-columns: 1fr; gap: clamp(2rem, 1.5rem + 2vw, 3rem);
+  padding: clamp(1.5rem, 0.5rem + 2.5vw, 3rem) var(--gutter) clamp(1rem, 0.5rem + 1vw, 1.5rem);
+}
+.learn .learn-hero h1 { font-size: clamp(2.25rem, 1.5rem + 2.9vw, 3.75rem); line-height: 1.05; max-width: 16ch; margin: 0; }
+.learn .tagline { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); margin: 14px 0 0; }
+.learn .learn-hero .lead { font-size: 1.25rem; line-height: 1.5; margin: 18px 0 0; }
+.learn .learn-hero .cta { justify-content: flex-start; margin-top: 28px; }
+.learn .learn-hero .button { padding: 14px 28px; }
+.learn .learn-hero .small { margin-top: 12px; font-size: 1rem; }
+@media (min-width: 900px) { .learn .learn-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); } }
+
+/* The scored card */
+.app-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.app-card p, .piece { margin: 0; }
+.card-say { display: flex; gap: 16px; align-items: center; padding: 24px 24px 8px; }
+.play {
+  flex: none; width: 56px; height: 56px; border-radius: 50%; border: 0; padding: 14px; cursor: pointer;
+  background: var(--brand); color: var(--bg); transition: background-color 160ms ease-out;
+}
+.play:hover { background: color-mix(in srgb, var(--brand) 85%, var(--brand-ink)); }
+.play svg, .nl-chip svg { display: block; width: 100%; height: 100%; }
+.app-card .card-nl { font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.625rem); font-weight: 600; line-height: 1.3; color: var(--brand-ink); }
+.app-card .card-en { color: var(--muted); }
+.app-card mark, .piece mark { background: none; color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+.wave { display: block; width: calc(100% - 48px); height: 84px; margin: 8px 24px 16px; }
+.wave path, .wave line { fill: none; stroke-linecap: round; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.wave-rest { stroke: color-mix(in srgb, var(--brand) 55%, var(--surface)); }
+.wave-nu { stroke: var(--accent); }
+.wave-head { stroke: var(--brand-ink); opacity: 0; }
+.playing .wave-head { opacity: 1; }
+.strip { background: color-mix(in srgb, var(--ok) 9%, var(--surface)); padding: 14px 24px 20px; }
+.strip-top { color: var(--ok); font-weight: 600; }
+.strip-top b { font: 700 2.25rem/1 "Bricolage Grotesque", system-ui, sans-serif; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.meter { position: relative; height: 8px; border-radius: 4px; margin: 10px 0 34px; background: color-mix(in srgb, var(--ok) 20%, var(--surface)); }
+.meter-fill { position: absolute; inset: 0 12% 0 0; border-radius: 4px; background: var(--ok); }
+.meter-mark { position: absolute; top: -4px; padding: 16px 6px 0 0; font-size: 0.875rem; line-height: 1.2; color: var(--muted); border-right: 2px solid var(--ink); height: 16px; white-space: nowrap; }
+.mark-pass { right: 22%; }
+.mark-native { right: 5%; padding-right: 0; }
+.nl-chip {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 2px 10px 2px 7px; border-radius: 8px; cursor: pointer;
+  font: inherit; font-weight: 600; line-height: 1.2; color: var(--ink); background: color-mix(in srgb, var(--brand) 14%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--brand) 40%, transparent); vertical-align: middle; position: relative;
+}
+.nl-chip::after { content: ""; position: absolute; inset: -8px -4px; }
+.nl-chip svg { width: 18px; height: 18px; color: var(--brand); }
+.nl-chip:hover, .nl-chip.on { border-color: var(--brand); }
+.play.failed, .nl-chip.failed { outline: 2px solid var(--fail); outline-offset: 2px; }
+
+/* How it works: two steps joined by a line, then the promise on its own */
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 36px; }
+.steps li { counter-increment: s; position: relative; padding-left: 60px; }
+.steps li::before {
+  content: counter(s); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--brand); color: var(--bg); font: 700 1.125rem/1 "Bricolage Grotesque", system-ui, sans-serif;
+}
+.steps li:first-child::after { content: ""; position: absolute; left: 19px; top: 48px; bottom: -28px; width: 2px; background: color-mix(in srgb, var(--brand) 35%, transparent); }
+.steps h3, .promise h3 { font-size: 1.5rem; margin: 0 0 6px; line-height: 1.3; }
+.steps li > p:not(.piece), .promise div > p { max-width: 34rem; margin: 0; }
+.piece { font-size: 1.1875rem; }
+.steps .piece { margin-top: 18px; }
+.piece-sounds { display: flex; flex-wrap: wrap; gap: 6px 14px; font-weight: 600; }
+.piece-recall { display: grid; gap: 4px; }
+.piece-recall span:first-child { color: var(--muted); }
+.piece-recall span:last-child { font-weight: 600; }
+.promise {
+  margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); padding: clamp(24px, 1.2rem + 1.5vw, 40px); border-radius: 18px;
+  background: color-mix(in srgb, var(--brand) 11%, var(--bg)); display: grid; gap: 24px; align-items: center;
+}
+.promise p { margin: 0; }
+.piece-mark { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.mark-pair { font-weight: 700; font-size: 1.5rem; white-space: nowrap; }
+.mark-pair del { color: var(--fail); text-decoration-thickness: 2px; }
+.mark-pair ins { color: var(--ok); text-decoration: none; }
+@media (min-width: 768px) {
+  .steps { grid-template-columns: 1fr 1fr; gap: 48px; }
+  .steps li { padding: 60px 0 0; }
+  .steps li:first-child::after { left: 52px; right: -36px; top: 19px; bottom: auto; width: auto; height: 2px; }
+  .promise { grid-template-columns: 1.2fr 1fr; gap: 48px; }
+}
+
+/* The plans side by side: one table, the paid columns differ from free in bold */
+.learn .pricing { max-width: none; margin: 0; display: block; }
+.trial { max-width: 38rem; margin-bottom: 32px; }
+.trial p { margin: 0; }
+.learn .trial-lead { font: 700 1.375rem/1.3 "Bricolage Grotesque", system-ui, sans-serif; color: var(--brand-ink); margin-bottom: 6px; }
+.learn .vat-note { text-align: left; margin: 20px 0 0; font-size: 1rem; max-width: 44rem; }
+.learn .checkout-note { margin: 20px 0 0; text-align: left; }
+.compare { table-layout: fixed; font-size: 1.0625rem; border-collapse: separate; border-spacing: 0; }
+.compare th, .compare td { padding: 14px 20px; border-bottom: 1px solid var(--line); line-height: 1.4; }
+.compare tbody tr:last-child > * { border-bottom: 0; }
+.compare thead th { padding-top: 22px; padding-bottom: 22px; }
+.compare tbody th { padding-left: 0; font-weight: 400; color: var(--muted); }
+.compare td:nth-child(n+3) { font-weight: 600; }
+.compare .best { background: color-mix(in srgb, var(--brand) 9%, var(--surface)); }
+.compare thead .best { border-radius: 14px 14px 0 0; }
+.compare tbody tr:last-child .best { border-radius: 0 0 14px 14px; }
+.plan-name { display: block; font-size: 1.125rem; font-weight: 600; }
+.plan-price { font: 700 clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem)/1.2 "Bricolage Grotesque", system-ui, sans-serif; color: var(--brand-ink); font-variant-numeric: tabular-nums; }
+.per { font-size: 1rem; font-weight: 400; color: var(--muted); white-space: nowrap; }
+.learn .compare .button { display: flex; margin-top: 14px; padding: 10px 12px; }
+@media (max-width: 767px) {
+  .compare, .compare thead, .compare tbody { display: block; }
+  .compare tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+  .compare tbody tr:last-child { border-bottom: 0; }
+  .compare .corner { display: none; }
+  .compare th, .compare td, .compare thead th { border: 0; padding: 4px 8px 12px; }
+  .compare thead th { padding-top: 12px; display: flex; flex-direction: column; }
+  .compare tbody th { grid-column: 1 / -1; padding: 12px 8px 0; font-size: 1rem; }
+  .compare thead .best { border-radius: 12px 12px 0 0; }
+  .compare tbody .best { background: none; }
+  .compare td { font-size: 1rem; }
+  .learn .compare .button { margin-top: auto; padding: 8px 6px; font-size: 1rem; line-height: 1.2; }
+  .plan-name { font-size: 1rem; }
+  .plan-price { font-size: 1.375rem; }
+}
+
+/* What it is not: heading and answer side by side */
+.learn .band-not { text-align: left; display: grid; gap: 12px clamp(2rem, 4vw, 4rem); }
+.learn .band-not h2 { margin: 0; }
+.learn .band-not p { margin: 0; max-width: 38rem; text-wrap: balance; color: var(--ink); font-size: 1.25rem; line-height: 1.5; }
+@media (min-width: 768px) { .learn .band-not { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
+
+/* Footer: the ways to reach us by name, the legal links, the company line */
+.bands .foot { flex-direction: column-reverse; gap: 14px; }
+.foot-contact, .foot .social { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
+.bands .foot .foot-contact, .bands .foot .foot-legal { font-size: 1rem; }
+.bands .foot .foot-contact a { color: var(--ink); font-weight: 600; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
+.bands .foot .foot-contact a:hover { color: var(--brand); }
+.learn .foot { align-items: flex-start; text-align: left; }
+.learn .foot .foot-contact > a, .learn .foot .foot-legal { margin-left: -2px; }
+.bands .foot .foot-contact { order: 3; }
+.bands .foot .foot-legal { order: 2; }
+@media (max-width: 639px) { .bands .foot-contact { gap: 2px 20px; } .bands .foot .foot-legal a { display: inline-block; padding: 10px 2px; } }

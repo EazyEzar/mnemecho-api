@@ -61,3 +61,50 @@
   check();
   setInterval(check, 60000);
 })();
+
+// The home page's native clips: one plays at a time, a second press stops it, and the
+// line on the drawing follows the whole phrase. No learner audio anywhere on this site.
+(function () {
+  "use strict";
+  var buttons = document.querySelectorAll("[data-play]");
+  if (!buttons.length) return;
+  var audio = new Audio();
+  var active = null;
+  var card = document.querySelector(".app-card");
+  var head = document.querySelector(".wave-head");
+
+  function stop() {
+    audio.pause();
+    if (active) active.classList.remove("on");
+    if (card) card.classList.remove("playing");
+    active = null;
+  }
+
+  function follow() {
+    if (!active || !active.hasAttribute("data-wave") || !head) return;
+    var at = Math.max(340, Math.min(1860, audio.currentTime * 1000));
+    head.setAttribute("x1", at);
+    head.setAttribute("x2", at);
+    requestAnimationFrame(follow);
+  }
+
+  audio.addEventListener("ended", stop);
+  audio.addEventListener("playing", follow);
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var again = active === button;
+      stop();
+      if (again) return;
+      active = button;
+      button.classList.add("on");
+      button.classList.remove("failed");
+      if (card && button.hasAttribute("data-wave")) card.classList.add("playing");
+      audio.src = button.getAttribute("data-play");
+      audio.play().catch(function () {
+        if (active !== button) return; // stopped by another press, not a failure
+        stop();
+        button.classList.add("failed");
+      });
+    });
+  });
+})();

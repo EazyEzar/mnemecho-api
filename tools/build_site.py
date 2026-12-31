@@ -63,15 +63,20 @@ SOCIAL = [
      "M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z"
      "M6.3 11.6l10.2-3.9c.5-.2.9.1.8.8l-1.7 8.1c-.1.6-.5.7-1 .5l-2.6-1.9-1.3 1.2"
      "c-.1.1-.3.3-.6.3l.2-2.7 4.9-4.4c.2-.2 0-.3-.3-.1l-6 3.8-2.6-.8c-.6-.2-.6-.6.1-.9z"),
+    # The capital E matters: the lower case address failed once (marketing, 2026-12-29).
+    ("https://www.facebook.com/mnemEcho", "Facebook",
+     "M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9c1.1 0 2.2.2 2.2.2"
+     "v2.5h-1.2c-1.2 0-1.6.8-1.6 1.5V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 12 2z"),
 ]
 
 
-def social_links(lang: str) -> str:
+def social_links(lang: str, named: bool = False) -> str:
+    """The channel links: icons alone, or (footer) each with its name beside it."""
     on = "on" if lang == "en" else "op"
     return '<span class="social">' + "".join(
         f'<a href="{url}" target="_blank" rel="noopener" aria-label="{label}" title="{label}">'
         f'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">'
-        f'<path fill="currentColor" fill-rule="evenodd" d="{d}"/></svg></a>'
+        f'<path fill="currentColor" fill-rule="evenodd" d="{d}"/></svg>{net if named else ""}</a>'
         for url, net, d in SOCIAL for label in [f"mnemEcho {on} {net}"]) + "</span>"
 
 
@@ -85,6 +90,12 @@ def read_page(path: Path) -> tuple[dict[str, str], str]:
         raise ValueError(f"{path}: no '---' line after the header")
     meta = dict(line.split(":", 1) for line in head.strip().splitlines())
     return {k.strip(): v.strip() for k, v in meta.items()}, body
+
+
+def include(text: str, lang: str) -> str:
+    """{{> name}} is site-src/parts/name.<lang>.html, for a piece two pages share."""
+    return re.sub(r"\{\{> (\w+)\}\}\n?",
+                  lambda m: (SRC / "parts" / f"{m.group(1)}.{lang}.html").read_text(encoding="utf-8"), text)
 
 
 def fill(text: str, site: dict) -> str:
@@ -122,7 +133,8 @@ def render(lang: str, name: str, meta: dict, body: str, site: dict, dev: bool = 
                 if name == "pricing" and not dev else "")
     # Pages in the band layout (site.css, .bands): every page of both sites today.
     bands = " bands" if name in BAND_PAGES else ""
-    social = " · " + social_links(lang)
+    # .learn: mnemecho.com's own layout; the API site keeps the centred one.
+    bands += "" if dev else " learn"
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -149,11 +161,12 @@ def render(lang: str, name: str, meta: dict, body: str, site: dict, dev: bool = 
   <a class="lang" href="{url_of(other, name)}" hreflang="{other}" lang="{other}" data-lang="{other}">{c["switch"]}</a>
 </header>
 <main id="main">
-{draft}{fill(body, site)}
+{draft}{fill(include(body, lang), site)}
 </main>
 <footer class="foot">
   <p>{c["company"]} {html.escape(site["company"])} · KvK {site["kvk"]} · {c["vat"]} {site["vat"]} · {html.escape(site["address"])}</p>
-  <p><a href="mailto:{site["contact"]}">{site["contact"]}</a>{social} · {legal}</p>
+  <p class="foot-contact"><a href="mailto:{site["contact"]}">{site["contact"]}</a>{social_links(lang, named=True)}</p>
+  <p class="foot-legal">{legal}</p>
 </footer>
 </body>
 </html>

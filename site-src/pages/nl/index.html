@@ -2,8 +2,9 @@ title: mnemEcho · Hoor welke Nederlandse klank aandacht vraagt
 description: Luister naar een echte Nederlandse spreker en zeg de zin na. mnemEcho vergelijkt je klanken met moedertaalsprekers en toont je volgende stap. 7 dagen gratis, zonder creditcard.
 ---
 <section class="hero learn-hero">
-  <p class="tagline" lang="en">Echo it until it's yours.</p>
+  <div class="hero-text">
   <h1>Hoor welke Nederlandse klank aandacht vraagt.</h1>
+  <p class="tagline" lang="en">Echo it until it's yours.</p>
   <p class="lead">Luister naar een echte Nederlandse spreker en zeg de zin na. We vergelijken
       je klanken met moedertaalsprekers en laten je precies je volgende stap zien. Oefen echte
       zinnen uit het hoofd, een paar minuten per sessie.</p>
@@ -12,19 +13,23 @@ description: Luister naar een echte Nederlandse spreker en zeg de zin na. mnemEc
     <a class="button secondary" href="#price">Bekijk de prijs</a>
   </div>
   <p class="small muted">7 dagen gratis, zonder creditcard.</p>
-</section>
+  </div>
+{{> card}}</section>
 
 <section class="band band-how" aria-labelledby="how">
 <h2 id="how">Zo werkt het</h2>
-<ol class="route">
+<ol class="steps">
   <li><h3>Vind je klanken</h3><p>Lees tien korte zinnen voor. Zie precies welke Nederlandse
-    klanken buiten het bereik van moedertaalsprekers vallen, zodat je weet waar je begint.</p></li>
+    klanken buiten het bereik van moedertaalsprekers vallen, zodat je weet waar je begint.</p>
+{{> sounds}}</li>
   <li><h3>Nazeggen, dan onthouden</h3><p>De eerste keren doe je een moedertaalspreker na.
-    Daarna kijk je naar de vertaling en zeg je de Nederlandse zin uit het hoofd.</p></li>
-  <li><h3>Elke markering uitgelegd</h3><p>De app controleert de klank zelf, nooit je accent of
-    je stemkwaliteit. Elke markering geeft je gewoon een duidelijke volgende stap om verstaan
-    te worden.</p></li>
+    Daarna kijk je naar de vertaling en zeg je de Nederlandse zin uit het hoofd.</p>
+{{> recall}}</li>
 </ol>
+<div class="promise"><div><h3>Elke markering uitgelegd</h3><p>De app controleert de klank zelf, nooit je accent of
+    je stemkwaliteit. Elke markering geeft je gewoon een duidelijke volgende stap om verstaan
+    te worden.</p></div>
+{{> mark}}</div>
 
 </section>
 
@@ -35,22 +40,9 @@ description: Luister naar een echte Nederlandse spreker en zeg de zin na. mnemEc
     <p class="trial-lead">Begin met 7 dagen gratis, zonder creditcard.</p>
     <p>Daarna blijven 10 kaarten
   per dag gratis, voor altijd, van de niveaus A1 en A2.</p>
-    <a class="button primary" href="{{app_url}}">Begin gratis</a>
   </div>
-  <div class="plans">
-  <div class="plan">
-    <h3>Per maand</h3>
-    <p class="price">€7,99 <span class="per">per maand</span></p>
-    <p>Elk niveau en geen daglimiet. Stoppen kan altijd.</p>
-  </div>
-  <div class="plan plan-best">
-    <h3>Per jaar</h3>
-    <p class="price">€59,99 <span class="per">per jaar</span></p>
-    <p>Hetzelfde, voor €5 per maand.</p>
-  </div>
-  </div>
-  <p class="vat-note">Paddle, onze <span lang="en">merchant of record</span>,
-  regelt de betaling en toont de eindprijs met btw voordat je betaalt. Zie de
+{{> plans}}  <p class="vat-note">Prijzen zijn inclusief btw. Paddle, onze <span lang="en">merchant of record</span>,
+  regelt de betaling. Zie de
   <a href="/nl/terms/">voorwaarden</a> en <a href="/nl/refunds/">terugbetaling</a>.</p>
 </div>
 
