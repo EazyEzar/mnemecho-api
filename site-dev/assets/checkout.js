@@ -21,6 +21,7 @@
     ready: "Signed in as {email}. Choose monthly or yearly.",
     done: "Thank you. Your plan opens as soon as Paddle confirms the payment."
   };
+  var theme = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   var account = box.getAttribute("data-account");
   var success = account + "/plan?bought=1";
 
@@ -56,7 +57,7 @@
   if (box.getAttribute("data-env") === "sandbox") window.Paddle.Environment.set("sandbox");
   window.Paddle.Initialize({
     token: box.getAttribute("data-token"),
-    checkout: { settings: { displayMode: "overlay", theme: "light", locale: nl ? "nl" : "en", successUrl: success } },
+    checkout: { settings: { displayMode: "overlay", theme: theme, locale: nl ? "nl" : "en", successUrl: success } },
     // An overlay Paddle opens by itself from ?_ptxn ignores successUrl (78b walk).
     eventCallback: function (ev) {
       if (ev && ev.name === "checkout.completed") {
@@ -81,7 +82,7 @@
       items: [{ priceId: price, quantity: 1 }],
       customer: { email: claim.e },
       customData: { user_id: String(claim.u), plan_token: params.buy },
-      settings: { displayMode: "overlay", theme: "light", locale: nl ? "nl" : "en", successUrl: success }
+      settings: { displayMode: "overlay", theme: theme, locale: nl ? "nl" : "en", successUrl: success }
     });
   }
 

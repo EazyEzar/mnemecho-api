@@ -2,8 +2,9 @@ title: mnemEcho · Hear which Dutch sound to work on
 description: Listen to a real Dutch speaker and say the phrase back. mnemEcho compares your sounds to native speakers and shows your next step. 7 days free, no card.
 ---
 <section class="hero learn-hero">
-  <p class="tagline">Echo it until it's yours.</p>
+  <div class="hero-text">
   <h1>Hear which Dutch sound to work on.</h1>
+  <p class="tagline">Echo it until it's yours.</p>
   <p class="lead">Listen to a real Dutch speaker and say the phrase back. We compare your
       sounds to native speakers to show your exact next step. Practice real phrases from
       memory, a few minutes a session.</p>
@@ -12,18 +13,22 @@ description: Listen to a real Dutch speaker and say the phrase back. mnemEcho co
     <a class="button secondary" href="#price">See the price</a>
   </div>
   <p class="small muted">7 days free, no card.</p>
-</section>
+  </div>
+{{> card}}</section>
 
 <section class="band band-how" aria-labelledby="how">
 <h2 id="how">How it works</h2>
-<ol class="route">
+<ol class="steps">
   <li><h3>Find your sounds</h3><p>Read ten short phrases. See exactly which Dutch
-    sounds fall outside the native range so you know where to start.</p></li>
+    sounds fall outside the native range so you know where to start.</p>
+{{> sounds}}</li>
   <li><h3>Echo, then recall</h3><p>Copy a native speaker for your first attempts. Then look
-    at the translation and speak the Dutch phrase from memory.</p></li>
-  <li><h3>Every mark explained</h3><p>The tool checks the sound itself, never your accent or
-    voice quality. Every mark simply gives you a clear next step to be understood.</p></li>
+    at the translation and speak the Dutch phrase from memory.</p>
+{{> recall}}</li>
 </ol>
+<div class="promise"><div><h3>Every mark explained</h3><p>The tool checks the sound itself, never your accent or
+    voice quality. Every mark simply gives you a clear next step to be understood.</p></div>
+{{> mark}}</div>
 
 </section>
 
@@ -34,22 +39,8 @@ description: Listen to a real Dutch speaker and say the phrase back. mnemEcho co
     <p class="trial-lead">Start with 7 days free, no card.</p>
     <p>After that, 10 cards a day stay free
   for good, from levels A1 and A2.</p>
-    <a class="button primary" href="{{app_url}}">Start free</a>
   </div>
-  <div class="plans">
-  <div class="plan">
-    <h3>Monthly</h3>
-    <p class="price">€7.99 <span class="per">a month</span></p>
-    <p>Every level and no daily limit. Stop any time.</p>
-  </div>
-  <div class="plan plan-best">
-    <h3>Yearly</h3>
-    <p class="price">€59.99 <span class="per">a year</span></p>
-    <p>The same, for €5 a month.</p>
-  </div>
-  </div>
-  <p class="vat-note">Paddle, our merchant of record, takes the payment and shows the final price
-  with VAT before you pay. See the <a href="/en/terms/">terms</a> and
+{{> plans}}  <p class="vat-note">Prices include VAT. Paddle, our merchant of record, takes the payment. See the <a href="/en/terms/">terms</a> and
   <a href="/en/refunds/">refunds</a>.</p>
 </div>
 

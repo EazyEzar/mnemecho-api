@@ -10,10 +10,10 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=39f292259b">
-<script src="/assets/site.js?v=d693ea1b19" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=6449f2dbd6">
+<script src="/assets/site.js?v=b9592bfc2c" defer></script>
 </head>
-<body class="page-home bands">
+<body class="page-home bands learn">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="/en/" aria-label="mnemEcho">
@@ -25,8 +25,9 @@
 </header>
 <main id="main">
 <section class="hero learn-hero">
-  <p class="tagline">Echo it until it's yours.</p>
+  <div class="hero-text">
   <h1>Hear which Dutch sound to work on.</h1>
+  <p class="tagline">Echo it until it's yours.</p>
   <p class="lead">Listen to a real Dutch speaker and say the phrase back. We compare your
       sounds to native speakers to show your exact next step. Practice real phrases from
       memory, a few minutes a session.</p>
@@ -35,18 +36,43 @@
     <a class="button secondary" href="#price">See the price</a>
   </div>
   <p class="small muted">7 days free, no card.</p>
+  </div>
+<div class="app-card" role="group" aria-label="One scored phrase in the app">
+  <div class="card-say">
+    <button class="play" type="button" data-play="/assets/audio/card-21088.mp3" data-wave aria-label="Hear the native speaker"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9.2v5.6h3.6L12.4 19V5L7.6 9.2z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.6 9a4.2 4.2 0 0 1 0 6M18.2 6.4a7.9 7.9 0 0 1 0 11.2"/></svg></button>
+    <div>
+      <p class="card-nl" lang="nl">Dat alles moet <mark>nu</mark> gebeuren.</p>
+      <p class="card-en" lang="en">All of this has to happen now.</p>
+    </div>
+  </div>
+  <svg class="wave" viewBox="340 14 1520 92" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="wave-rest" d="M350 59v3M370 59v3M390 59v3M410 47v26M430 22v77M450 24v72M470 37v47M490 49v22M510 51v18M530 47v26M550 23v74M570 21v79M590 18v84M610 21v79M630 32v57M650 29v62M670 25v71M690 25v70M710 36v49M730 38v44M750 37v46M770 40v40M790 42v36M810 51v19M830 54v12M850 55v10M870 55v10M890 53v14M910 51v18M930 47v26M950 47v27M970 43v35M990 42v36M1010 44v32M1030 50v20M1050 51v19M1070 54v13M1270 32v56M1290 41v39M1310 43v34M1330 52v16M1350 49v23M1370 44v33M1390 40v41M1410 48v24M1430 50v20M1450 56v9M1470 57v6M1490 46v29M1510 38v44M1530 39v42M1550 41v39M1570 45v30M1590 47v27M1610 48v24M1630 49v22M1650 50v20M1670 53v15M1690 54v12M1710 53v14M1730 52v16M1750 51v18M1770 52v16M1790 53v15M1810 55v10M1830 57v7M1850 58v4"/><path class="wave-nu" d="M1090 51v18M1110 49v23M1130 47v27M1150 46v28M1170 48v24M1190 42v37M1210 35v50M1230 31v59M1250 29v62"/>
+    <line class="wave-head" x1="340" x2="340" y1="14" y2="106"/>
+  </svg>
+  <div class="strip" lang="en">
+    <p class="strip-top"><b>88</b> said well</p>
+    <div class="meter"><span class="meter-fill"></span><span class="meter-mark mark-pass">Pass mark</span><span class="meter-mark mark-native">Native</span></div>
+    <p class="next">Your next win: <button class="nl-chip" type="button" data-play="/assets/audio/card-21088-nu.mp3" aria-label="Hear nu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9.2v5.6h3.6L12.4 19V5L7.6 9.2z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.6 9a4.2 4.2 0 0 1 0 6M18.2 6.4a7.9 7.9 0 0 1 0 11.2"/></svg><span lang="nl">nu</span></button>, the uu in <i lang="nl">uur</i>, lips rounded and tongue forward</p>
+  </div>
+</div>
 </section>
 
 <section class="band band-how" aria-labelledby="how">
 <h2 id="how">How it works</h2>
-<ol class="route">
+<ol class="steps">
   <li><h3>Find your sounds</h3><p>Read ten short phrases. See exactly which Dutch
-    sounds fall outside the native range so you know where to start.</p></li>
+    sounds fall outside the native range so you know where to start.</p>
+<p class="piece piece-sounds" lang="nl" aria-hidden="true"><span>Dat</span> <span>alles</span> <span>moet</span> <span>n<mark>u</mark></span> <span>gebeuren</span></p>
+</li>
   <li><h3>Echo, then recall</h3><p>Copy a native speaker for your first attempts. Then look
-    at the translation and speak the Dutch phrase from memory.</p></li>
-  <li><h3>Every mark explained</h3><p>The tool checks the sound itself, never your accent or
-    voice quality. Every mark simply gives you a clear next step to be understood.</p></li>
+    at the translation and speak the Dutch phrase from memory.</p>
+<p class="piece piece-recall" aria-hidden="true"><span lang="nl">Dat alles moet nu gebeuren.</span><span lang="en">All of this has to happen now.</span></p>
+</li>
 </ol>
+<div class="promise"><div><h3>Every mark explained</h3><p>The tool checks the sound itself, never your accent or
+    voice quality. Every mark simply gives you a clear next step to be understood.</p></div>
+<p class="piece piece-mark" lang="en"><button class="nl-chip" type="button" data-play="/assets/audio/card-21088-nu.mp3" aria-label="Hear nu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9.2v5.6h3.6L12.4 19V5L7.6 9.2z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.6 9a4.2 4.2 0 0 1 0 6M18.2 6.4a7.9 7.9 0 0 1 0 11.2"/></svg><span lang="nl">nu</span></button><span class="mark-pair" lang="nl"><del>oe</del> <span aria-hidden="true">→</span> <ins>uu</ins></span><span>lips rounded and tongue forward</span></p>
+</div>
 
 </section>
 
@@ -57,22 +83,31 @@
     <p class="trial-lead">Start with 7 days free, no card.</p>
     <p>After that, 10 cards a day stay free
   for good, from levels A1 and A2.</p>
-    <a class="button primary" href="https://app.mnemecho.com/">Start free</a>
   </div>
-  <div class="plans">
-  <div class="plan">
-    <h3>Monthly</h3>
-    <p class="price">€7.99 <span class="per">a month</span></p>
-    <p>Every level and no daily limit. Stop any time.</p>
-  </div>
-  <div class="plan plan-best">
-    <h3>Yearly</h3>
-    <p class="price">€59.99 <span class="per">a year</span></p>
-    <p>The same, for €5 a month.</p>
-  </div>
-  </div>
-  <p class="vat-note">Paddle, our merchant of record, takes the payment and shows the final price
-  with VAT before you pay. See the <a href="/en/terms/">terms</a> and
+<table class="compare" role="table" aria-label="Free, monthly and yearly compared">
+<thead role="rowgroup">
+  <tr role="row">
+    <td role="cell" class="corner"></td>
+    <th scope="col" role="columnheader" class=""><span class="plan-name">Free</span>
+      <span class="plan-price">€0</span> <span class="per">&nbsp;</span>
+      <a class="button secondary" href="https://app.mnemecho.com/">Start free</a></th>
+    <th scope="col" role="columnheader" class=""><span class="plan-name">Monthly</span>
+      <span class="plan-price">€7.99</span> <span class="per">a month</span>
+      <a class="button secondary" data-buy="month" href="https://account.mnemecho.com/plan/checkout?price=month">Choose monthly</a></th>
+    <th scope="col" role="columnheader" class="best"><span class="plan-name">Yearly</span>
+      <span class="plan-price">€59.99</span> <span class="per">a year</span>
+      <a class="button primary" data-buy="year" href="https://account.mnemecho.com/plan/checkout?price=year">Choose yearly</a></th>
+  </tr>
+</thead>
+<tbody role="rowgroup">
+  <tr role="row"><th scope="row" role="rowheader">Cards a day</th><td role="cell">10, up to 3 new</td><td role="cell">No daily limit</td><td role="cell" class="best">No daily limit</td></tr>
+  <tr role="row"><th scope="row" role="rowheader">Levels</th><td role="cell">A1 and A2</td><td role="cell">Every level</td><td role="cell" class="best">Every level</td></tr>
+  <tr role="row"><th scope="row" role="rowheader">Target practice and pattern packs</th><td role="cell">Included</td><td role="cell">Included</td><td role="cell" class="best">Included</td></tr>
+  <tr role="row"><th scope="row" role="rowheader">Billed</th><td role="cell">Never</td><td role="cell">Every month</td><td role="cell" class="best">Once a year, €5 a month</td></tr>
+  <tr role="row"><th scope="row" role="rowheader">How long</th><td role="cell">Free for good</td><td role="cell">Stop any time</td><td role="cell" class="best">Stop any time</td></tr>
+</tbody>
+</table>
+  <p class="vat-note">Prices include VAT. Paddle, our merchant of record, takes the payment. See the <a href="/en/terms/">terms</a> and
   <a href="/en/refunds/">refunds</a>.</p>
 </div>
 
@@ -88,7 +123,8 @@
 </main>
 <footer class="foot">
   <p>mnemEcho is a product of Invership B.V. · KvK 97741876 · VAT NL868210985B01 · Stationslaan 194, 4815 GW Breda</p>
-  <p><a href="mailto:hello@mnemecho.com">hello@mnemecho.com</a> · <span class="social"><a href="https://www.linkedin.com/company/mnemecho" target="_blank" rel="noopener" aria-label="mnemEcho on LinkedIn" title="mnemEcho on LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM7 5.4a1.6 1.6 0 1 0 0 3.2a1.6 1.6 0 1 0 0-3.2zM5.6 10h2.8v8H5.6zM10.5 10h2.7v1.2c.5-.8 1.5-1.4 2.8-1.4c2.2 0 3.2 1.3 3.2 3.8V18h-2.8v-4c0-1.2-.4-1.9-1.4-1.9s-1.7.7-1.7 1.9v4h-2.8z"/></svg></a><a href="https://t.me/mnemecho" target="_blank" rel="noopener" aria-label="mnemEcho on Telegram" title="mnemEcho on Telegram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM6.3 11.6l10.2-3.9c.5-.2.9.1.8.8l-1.7 8.1c-.1.6-.5.7-1 .5l-2.6-1.9-1.3 1.2c-.1.1-.3.3-.6.3l.2-2.7 4.9-4.4c.2-.2 0-.3-.3-.1l-6 3.8-2.6-.8c-.6-.2-.6-.6.1-.9z"/></svg></a></span> · <a href="/en/terms/">Terms</a> · <a href="/en/privacy/">Privacy</a> · <a href="/en/refunds/">Refunds</a> · <a href="/en/credits/">Credits</a></p>
+  <p class="foot-contact"><a href="mailto:hello@mnemecho.com">hello@mnemecho.com</a><span class="social"><a href="https://www.linkedin.com/company/mnemecho" target="_blank" rel="noopener" aria-label="mnemEcho on LinkedIn" title="mnemEcho on LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM7 5.4a1.6 1.6 0 1 0 0 3.2a1.6 1.6 0 1 0 0-3.2zM5.6 10h2.8v8H5.6zM10.5 10h2.7v1.2c.5-.8 1.5-1.4 2.8-1.4c2.2 0 3.2 1.3 3.2 3.8V18h-2.8v-4c0-1.2-.4-1.9-1.4-1.9s-1.7.7-1.7 1.9v4h-2.8z"/></svg>LinkedIn</a><a href="https://t.me/mnemecho" target="_blank" rel="noopener" aria-label="mnemEcho on Telegram" title="mnemEcho on Telegram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM6.3 11.6l10.2-3.9c.5-.2.9.1.8.8l-1.7 8.1c-.1.6-.5.7-1 .5l-2.6-1.9-1.3 1.2c-.1.1-.3.3-.6.3l.2-2.7 4.9-4.4c.2-.2 0-.3-.3-.1l-6 3.8-2.6-.8c-.6-.2-.6-.6.1-.9z"/></svg>Telegram</a><a href="https://www.facebook.com/mnemEcho" target="_blank" rel="noopener" aria-label="mnemEcho on Facebook" title="mnemEcho on Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9c1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.5V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 12 2z"/></svg>Facebook</a></span></p>
+  <p class="foot-legal"><a href="/en/terms/">Terms</a> · <a href="/en/privacy/">Privacy</a> · <a href="/en/refunds/">Refunds</a> · <a href="/en/credits/">Credits</a></p>
 </footer>
 </body>
 </html>
